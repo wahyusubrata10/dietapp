@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hawdietpro.app.snapshots.UiSnapshots" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-03T02:42:37.113Z" hostname="runnervm5g69j" time="22.903">
+  <properties/>
+  <testcase name="body_shape_dark" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="5.447"/>
+  <testcase name="home_grape_light" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="1.348"/>
+  <testcase name="home_light_360_font130" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="1.467"/>
+  <testcase name="weight_adaptive_dark" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.358"/>
+  <testcase name="wrap_page1" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.854"/>
+  <testcase name="wrap_page3" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.813"/>
+  <testcase name="home_ocean_amoled" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="1.004"/>
+  <testcase name="analytics_summary_light_font130" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.275"/>
+  <testcase name="settings_appearance_dark" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.272"/>
+  <testcase name="analytics_summary_dark" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.248"/>
+  <testcase name="home_empty_dark" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.892"/>
+  <testcase name="home_empty_light" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.869"/>
+  <testcase name="bottom_bar_dark" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.144"/>
+  <testcase name="home_busy_long_names" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="1.521"/>
+  <testcase name="home_light_full" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="1.339"/>
+  <testcase name="home_dark_360_font130" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="1.256"/>
+  <testcase name="quick_add_dark" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.293"/>
+  <testcase name="bmi_section_dark_font130" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.567"/>
+  <testcase name="home_light" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.818"/>
+  <testcase name="bmi_section_light" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.584"/>
+  <testcase name="body_shape_light_font130" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.41"/>
+  <testcase name="home_dark_full" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="1.268"/>
+  <testcase name="home_dark" classname="com.hawdietpro.app.snapshots.UiSnapshots" time="0.854"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
