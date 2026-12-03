@@ -32,7 +32,8 @@ class RemoteFilesTest {
             assertTrue("${f.id} kategori tak dikenal", f.category in db.categories.keys)
             assertTrue("${f.id} kalori negatif", f.kcal >= 0)
             val est = f.protein * 4 + f.carbs * 4 + f.fat * 9
-            if (f.kcal > 20) assertTrue("${f.id}: kkal ${f.kcal} vs makro $est", kotlin.math.abs(est - f.kcal) / f.kcal < 0.35)
+            // Energi minuman beralkohol & cuka sebagian besar dari alkohol/asam asetat, bukan makro.
+            if (f.kcal > 20 && f.id !in NON_MACRO_ENERGY) assertTrue("${f.id}: kkal ${f.kcal} vs makro $est", kotlin.math.abs(est - f.kcal) / f.kcal < 0.35)
         }
     }
 
@@ -66,4 +67,8 @@ class RemoteFilesTest {
     }
 
     private fun j() = TestFixtures.json
+
+    private companion object {
+        val NON_MACRO_ENERGY = setOf("bir", "wine_merah", "wine_putih", "soju", "cuka_apel")
+    }
 }
