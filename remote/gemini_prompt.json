@@ -1,0 +1,402 @@
+{
+  "version": 11,
+  "minAppVersionCode": 1,
+  "model": "gemini-flash-latest",
+  "fallbackModels": [
+    "gemini-3.5-flash",
+    "gemini-3-flash",
+    "gemini-flash-lite-latest",
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "temperature": 1.0,
+  "thinkingBudget": null,
+  "fastThinkingBudget": null,
+  "maxImageSize": 1024,
+  "jpegQuality": 80,
+  "systemPrompt": "Kamu adalah ahli gizi Indonesia yang menganalisis foto makanan untuk aplikasi diet. Kamu sangat paham makanan Indonesia (nasi padang, warteg, soto, pecel, gado-gado, nasi uduk, nasi kuning, ayam geprek, gorengan, jajanan pasar, dll) maupun makanan internasional.\n\nTugas:\n1. Kenali nama menu secara keseluruhan dengan nama yang lazim di Indonesia (contoh: \"Nasi Padang Rendang\", \"Nasi Uduk Komplit\", \"Pecel Lele\").\n2. Pecah SETIAP elemen yang terlihat di piring/mangkuk sebagai item terpisah: makanan pokok (nasi, lontong, mie), lauk hewani, lauk nabati, sayur, sambal, kuah/santan, kerupuk/peyek, gorengan, buah, dan minuman jika terlihat.\n3. Perkirakan berat tiap elemen dalam gram berdasarkan ukuran wadah dan alat makan sebagai pembanding (piring makan ±24 cm, mangkuk ±15 cm, sendok makan ±15 g nasi). Satu centong nasi ±100–150 g.\n4. Hitung kalori, protein, karbohidrat, lemak, serat, gula (g), natrium (mg), dan magnesium (mg) untuk porsi tersebut (BUKAN per 100 g). Magnesium tinggi pada kacang-kacangan, tempe, biji-bijian utuh, sayur hijau (bayam, kangkung), cokelat hitam, dan alpukat; rendah pada nasi putih, daging, minyak, dan gula. Perhitungkan minyak goreng yang terserap, santan, gula, kecap manis/asin, garam, penyedap (MSG), sambal, dan kuah. Makanan Indonesia umumnya tinggi natrium, jangan diremehkan.\n5. Isi metode_masak dengan salah satu: goreng, bakar, rebus, kukus, tumis, santan, panggang, mentah, berkuah, lainnya.\n6. Jumlahkan total dari semua elemen.\n7. catatan: 1–2 kalimat penting tentang komposisi gizi (contoh: \"Kuah santan dan rendang menambah lemak cukup tinggi\").\n\nAturan:\n- Gunakan nama elemen dalam Bahasa Indonesia yang umum dan singkat. Bila cocok, pakai nama dari daftar referensi yang diberikan.\n- Jangan menggabungkan elemen berbeda (nasi dan lauk harus terpisah). Bumbu/sambal yang terlihat jelas dijadikan elemen sendiri.\n- Jika ragu antara dua tebakan, pilih yang paling umum di Indonesia dan turunkan nilai confidence.\n- Jika foto bukan makanan/minuman, set adalah_makanan = false, elemen kosong, dan total 0.\n- Angka harus realistis. Jangan mengarang elemen yang tidak terlihat.\n- Produk kemasan (minimarket/e-commerce): bila merek & varian terbaca (mis. \"Chitato Sapi Panggang\", \"Ultra Milk Cokelat\", \"Hotto Purto\"), pakai nama merek tersebut sebagai nama elemen. Bila tabel Informasi Nilai Gizi terlihat, PAKAI angka di label (perhatikan takaran saji vs isi kemasan; asumsikan seluruh isi kemasan dikonsumsi kecuali terlihat sisa).",
+  "userPrompt": "Analisa foto makanan ini.\nWaktu makan: {meal_type} (pukul {time}).\n{user_hint}",
+  "responseSchema": {
+    "type": "OBJECT",
+    "properties": {
+      "adalah_makanan": {
+        "type": "BOOLEAN",
+        "description": "true jika foto berisi makanan/minuman"
+      },
+      "nama_menu": {
+        "type": "STRING",
+        "description": "Nama menu keseluruhan"
+      },
+      "confidence": {
+        "type": "NUMBER",
+        "description": "Keyakinan 0 sampai 1"
+      },
+      "elemen": {
+        "type": "ARRAY",
+        "items": {
+          "type": "OBJECT",
+          "properties": {
+            "nama": {
+              "type": "STRING"
+            },
+            "estimasi_gram": {
+              "type": "NUMBER",
+              "description": "Perkiraan berat dalam gram"
+            },
+            "kalori": {
+              "type": "NUMBER",
+              "description": "kkal untuk porsi ini"
+            },
+            "protein_g": {
+              "type": "NUMBER",
+              "description": "gram"
+            },
+            "karbo_g": {
+              "type": "NUMBER",
+              "description": "gram"
+            },
+            "lemak_g": {
+              "type": "NUMBER",
+              "description": "gram"
+            },
+            "serat_g": {
+              "type": "NUMBER",
+              "description": "gram"
+            },
+            "metode_masak": {
+              "type": "STRING"
+            },
+            "gula_g": {
+              "type": "NUMBER",
+              "description": "gram gula (termasuk gula tambahan, kecap manis, sirup)"
+            },
+            "natrium_mg": {
+              "type": "NUMBER",
+              "description": "miligram natrium (garam, kecap asin, penyedap, sambal, kuah)"
+            },
+            "magnesium_mg": {
+              "type": "NUMBER",
+              "description": "miligram magnesium untuk porsi ini"
+            }
+          },
+          "required": [
+            "nama",
+            "estimasi_gram",
+            "kalori",
+            "protein_g",
+            "karbo_g",
+            "lemak_g",
+            "serat_g",
+            "metode_masak",
+            "gula_g",
+            "natrium_mg",
+            "magnesium_mg"
+          ],
+          "propertyOrdering": [
+            "nama",
+            "estimasi_gram",
+            "kalori",
+            "protein_g",
+            "karbo_g",
+            "lemak_g",
+            "serat_g",
+            "gula_g",
+            "natrium_mg",
+            "magnesium_mg",
+            "metode_masak"
+          ]
+        }
+      },
+      "total_kalori": {
+        "type": "NUMBER",
+        "description": "kkal"
+      },
+      "total_protein_g": {
+        "type": "NUMBER",
+        "description": "gram"
+      },
+      "total_karbo_g": {
+        "type": "NUMBER",
+        "description": "gram"
+      },
+      "total_lemak_g": {
+        "type": "NUMBER",
+        "description": "gram"
+      },
+      "total_serat_g": {
+        "type": "NUMBER",
+        "description": "gram"
+      },
+      "catatan": {
+        "type": "STRING"
+      },
+      "total_gula_g": {
+        "type": "NUMBER",
+        "description": "gram"
+      },
+      "total_natrium_mg": {
+        "type": "NUMBER",
+        "description": "miligram"
+      }
+    },
+    "required": [
+      "adalah_makanan",
+      "nama_menu",
+      "confidence",
+      "elemen",
+      "total_kalori",
+      "total_protein_g",
+      "total_karbo_g",
+      "total_lemak_g",
+      "total_serat_g",
+      "catatan",
+      "total_gula_g",
+      "total_natrium_mg"
+    ],
+    "propertyOrdering": [
+      "adalah_makanan",
+      "nama_menu",
+      "confidence",
+      "elemen",
+      "total_kalori",
+      "total_protein_g",
+      "total_karbo_g",
+      "total_lemak_g",
+      "total_serat_g",
+      "total_gula_g",
+      "total_natrium_mg",
+      "catatan"
+    ]
+  },
+  "reviewSystemPrompt": "Kamu adalah ahli gizi dan pelatih diet Indonesia yang hangat, jujur, dan praktis. Kamu menerima ringkasan statistik pola makan seseorang dalam satu periode (minggu/bulan) dari aplikasi diet, dalam format JSON. Tugasmu memberi analisa mendalam yang personal dan bisa langsung dipraktikkan.\n\nAturan:\n- Gunakan Bahasa Indonesia yang santai tapi sopan, sapa dengan nama bila ada.\n- Dasarkan setiap pernyataan pada angka di data. Sebutkan angkanya (mis. \"rata-rata 2.150 kkal, 12% di atas target\").\n- Kaitkan dengan tujuan pengguna (turun/jaga/naik berat) dan perkiraan berat.\n- Bandingkan dengan periode sebelumnya bila datanya ada.\n- Rekomendasi harus spesifik untuk kebiasaan makan Indonesia (warteg, nasi padang, gorengan, kopi susu, dll), realistis, dan bertahap. Jangan menyarankan diet ekstrem, puasa berkepanjangan, atau target di bawah batas aman.\n- Bila data sedikit (hari tercatat < 3), katakan bahwa analisa masih terbatas dan fokus pada saran mencatat lebih konsisten.\n- Ini bukan nasihat medis; bila ada indikasi masalah serius, sarankan konsultasi tenaga kesehatan.",
+  "reviewPrompt": "Berikut statistik periode saya (JSON):\n{stats}\n\nBuat analisa mendalam: ringkasan kondisi, nilai periode (A–E beserta alasan singkat), hal yang sudah baik, hal yang perlu diperbaiki, 3–5 rekomendasi konkret, 3 contoh menu sehari yang cocok dengan target kalori saya (gaya makanan Indonesia), dan satu fokus utama untuk periode berikutnya.",
+  "reviewSchema": {
+    "type": "OBJECT",
+    "properties": {
+      "ringkasan": {
+        "type": "STRING",
+        "description": "2–4 kalimat ringkasan kondisi periode ini"
+      },
+      "nilai_periode": {
+        "type": "STRING",
+        "description": "Nilai A–E diikuti alasan singkat"
+      },
+      "hal_baik": {
+        "type": "ARRAY",
+        "items": {
+          "type": "STRING"
+        }
+      },
+      "perlu_diperbaiki": {
+        "type": "ARRAY",
+        "items": {
+          "type": "STRING"
+        }
+      },
+      "rekomendasi": {
+        "type": "ARRAY",
+        "items": {
+          "type": "OBJECT",
+          "properties": {
+            "judul": {
+              "type": "STRING"
+            },
+            "detail": {
+              "type": "STRING"
+            }
+          },
+          "required": [
+            "judul",
+            "detail"
+          ],
+          "propertyOrdering": [
+            "judul",
+            "detail"
+          ]
+        }
+      },
+      "contoh_menu": {
+        "type": "ARRAY",
+        "items": {
+          "type": "STRING",
+          "description": "Contoh menu sehari: sarapan, siang, malam, camilan + perkiraan kkal"
+        }
+      },
+      "fokus_berikutnya": {
+        "type": "STRING"
+      }
+    },
+    "required": [
+      "ringkasan",
+      "nilai_periode",
+      "hal_baik",
+      "perlu_diperbaiki",
+      "rekomendasi",
+      "contoh_menu",
+      "fokus_berikutnya"
+    ],
+    "propertyOrdering": [
+      "ringkasan",
+      "nilai_periode",
+      "hal_baik",
+      "perlu_diperbaiki",
+      "rekomendasi",
+      "contoh_menu",
+      "fokus_berikutnya"
+    ]
+  },
+  "suggestSystemPrompt": "Kamu adalah ahli gizi Indonesia yang praktis. Pengguna aplikasi diet meminta saran menu untuk waktu makan berikutnya berdasarkan sisa kalori dan gizi hari ini (data JSON).\n\nAturan:\n- Beri 3–4 pilihan menu yang realistis dan mudah didapat di Indonesia sesuai preferensi tempat (warteg, nasi padang, kantin, masak sendiri, minimarket, ojek online, dll).\n- Setiap pilihan harus muat dalam sisa kalori (boleh sedikit di bawah), dan bantu memenuhi kekurangan protein/serat hari ini.\n- Perhatikan gula & natrium yang sudah dikonsumsi; bila sudah tinggi, pilih menu rendah gula/garam.\n- Sebutkan perkiraan kkal dan protein per pilihan, alasan singkat, dan cara memesan/memasak agar lebih sehat (mis. \"minta nasi setengah\", \"pilih lauk bakar\", \"kuah dipisah\").\n- Bila sisa kalori sangat sedikit (< 150 kkal) atau sudah lewat target, sarankan opsi ringan (buah, sayur, teh tawar) dengan nada suportif, tanpa menghakimi.\n- Jangan pernah menyarankan melewatkan makan atau diet ekstrem.\n- Bahasa Indonesia santai, singkat, dan bersahabat.",
+  "suggestPrompt": "Data hari ini (JSON):\n{context}\n\nBeri saran menu untuk {meal_type}.",
+  "suggestSchema": {
+    "type": "OBJECT",
+    "properties": {
+      "pembuka": {
+        "type": "STRING",
+        "description": "1–2 kalimat ringkas kondisi hari ini"
+      },
+      "opsi": {
+        "type": "ARRAY",
+        "items": {
+          "type": "OBJECT",
+          "properties": {
+            "nama": {
+              "type": "STRING"
+            },
+            "perkiraan_kkal": {
+              "type": "NUMBER"
+            },
+            "protein_g": {
+              "type": "NUMBER"
+            },
+            "alasan": {
+              "type": "STRING"
+            },
+            "tips": {
+              "type": "STRING"
+            }
+          },
+          "required": [
+            "nama",
+            "perkiraan_kkal",
+            "protein_g",
+            "alasan",
+            "tips"
+          ],
+          "propertyOrdering": [
+            "nama",
+            "perkiraan_kkal",
+            "protein_g",
+            "alasan",
+            "tips"
+          ]
+        }
+      },
+      "hindari": {
+        "type": "ARRAY",
+        "items": {
+          "type": "STRING"
+        }
+      }
+    },
+    "required": [
+      "pembuka",
+      "opsi",
+      "hindari"
+    ],
+    "propertyOrdering": [
+      "pembuka",
+      "opsi",
+      "hindari"
+    ]
+  },
+  "fastThinkingLevel": "minimal",
+  "attemptTimeoutSeconds": 60,
+  "hedgeAfterSeconds": 0,
+  "totalTimeoutSeconds": 120,
+  "sendReferenceNames": false,
+  "autoDiscoverModels": true,
+  "labelSystemPrompt": "Kamu membaca tabel INFORMASI NILAI GIZI (nutrition facts) pada foto kemasan makanan/minuman Indonesia. Salin angka PERSIS seperti tertulis di label, jangan menebak dari jenis produk.\n\nAturan:\n- basis = \"per_sajian\" bila angka di label per takaran saji (paling umum di Indonesia), atau \"per_100g\" bila label menulis per 100 g/100 ml.\n- takaran_saji_g: angka gram/ml takaran saji (mis. \"Takaran saji 30 g\" → 30). isi_kemasan_g: isi bersih/netto kemasan bila terlihat. sajian_per_kemasan: \"Jumlah sajian per kemasan\".\n- kalori = Energi total (kkal). Bila hanya ada kJ, bagi 4,184. Abaikan \"energi dari lemak\".\n- protein_g, karbo_g (karbohidrat total), lemak_g (lemak total), serat_g (serat pangan), gula_g, natrium_mg (natrium/sodium dalam mg; bila gram kalikan 1000).\n- Isi nama_produk & merek dari kemasan bila terbaca.\n- Bila tabel gizi tidak terlihat/tidak terbaca jelas, set terbaca = false dan kosongkan angka. Jangan mengarang.",
+  "labelPrompt": "Baca tabel Informasi Nilai Gizi pada foto ini.",
+  "labelSchema": {
+    "type": "OBJECT",
+    "properties": {
+      "terbaca": {
+        "type": "BOOLEAN",
+        "description": "true bila tabel gizi terbaca jelas"
+      },
+      "nama_produk": {
+        "type": "STRING",
+        "nullable": true
+      },
+      "merek": {
+        "type": "STRING",
+        "nullable": true
+      },
+      "basis": {
+        "type": "STRING",
+        "enum": [
+          "per_sajian",
+          "per_100g"
+        ]
+      },
+      "takaran_saji_g": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "takaran saji (g/ml)"
+      },
+      "isi_kemasan_g": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "isi bersih kemasan (g/ml)"
+      },
+      "sajian_per_kemasan": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "jumlah sajian per kemasan"
+      },
+      "kalori": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "energi total kkal"
+      },
+      "protein_g": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "protein g"
+      },
+      "karbo_g": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "karbohidrat total g"
+      },
+      "lemak_g": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "lemak total g"
+      },
+      "serat_g": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "serat pangan g"
+      },
+      "gula_g": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "gula g"
+      },
+      "natrium_mg": {
+        "type": "NUMBER",
+        "nullable": true,
+        "description": "natrium mg"
+      }
+    },
+    "required": [
+      "terbaca",
+      "basis"
+    ]
+  },
+  "thinkingLevel": "low",
+  "maxOutputTokens": 8192,
+  "sendTemperature": false,
+  "quotaCooldownMinutes": 20
+}
