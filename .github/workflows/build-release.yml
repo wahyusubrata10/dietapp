@@ -8,6 +8,8 @@ on:
       - 'remote/**'
       - '**.md'
       - 'docs/**'
+      - 'web/**' # aplikasi web iPhone punya workflow sendiri
+      - '.github/workflows/web-pages.yml'
   pull_request:
   workflow_dispatch:
 

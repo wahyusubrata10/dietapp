@@ -1,0 +1,67 @@
+name: Web app (iPhone) → GitHub Pages
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths:
+      - 'web/**'
+      - 'remote/**'
+      - '.github/workflows/web-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Tes logika gizi
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # Hanya main yang dipublikasikan; cabang lain cukup lolos tes + build.
+      - name: Publikasikan ke cabang gh-pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          cd dist
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Web app dari ${SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+
+      - name: Alamat aplikasi
+        if: github.ref == 'refs/heads/main'
+        run: |
+          OWNER="${GITHUB_REPOSITORY%%/*}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          echo "### Buka di Safari iPhone: https://${OWNER,,}.github.io/${REPO}/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Jika masih 404: Settings → Pages → Source: Deploy from a branch → gh-pages / (root)." >> "$GITHUB_STEP_SUMMARY"

@@ -8,6 +8,8 @@ on:
     paths-ignore:
       - 'remote/**'
       - '**.md'
+      - 'web/**'
+      - '.github/workflows/web-pages.yml'
   workflow_dispatch:
 
 permissions:

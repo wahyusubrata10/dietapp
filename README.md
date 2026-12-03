@@ -23,6 +23,7 @@ Semua data tersimpan **hanya di HP** (offline-first, tanpa akun, tanpa server). 
 8. [Database & aturan migrasi](#8-database--aturan-migrasi)
 9. [Build & test](#9-build--test)
 10. [Troubleshooting](#10-troubleshooting)
+11. [Versi iPhone (web app gratis)](#11-versi-iphone-web-app-gratis)
 
 ---
 
@@ -250,3 +251,19 @@ Build otomatis berjalan di GitHub Actions (tidak perlu Android Studio). Jika ing
 ---
 
 Data nutrisi bersumber dari TKPI (Tabel Komposisi Pangan Indonesia) dan perkiraan untuk makanan olahan populer. Aplikasi ini bukan alat medis; konsultasikan target diet dengan tenaga kesehatan bila memiliki kondisi khusus.
+
+## 11. Versi iPhone (web app gratis)
+
+Folder `web/` berisi versi **web app (PWA)** untuk iPhone/iPad: fitur inti sama (foto → AI Gemini, database gizi, skor A–E, magnesium, Riwayat, Analisa, Berat & BMI, cadangan). Tanpa App Store, tanpa biaya.
+
+**Aktifkan sekali saja:** repo **Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root)** → Save. Setiap push ke `main` yang mengubah `web/**` atau `remote/**` otomatis memperbarui situs (workflow *Web app (iPhone) → GitHub Pages*).
+
+**Pasang di iPhone:**
+1. Buka `https://wahyusubrata10.github.io/dietapp/` di **Safari**.
+2. Ketuk **Bagikan** (kotak dengan panah ke atas) → **Tambah ke Layar Utama** → **Tambah**.
+3. Buka dari ikon di layar utama, isi profil & API key Gemini (key hanya tersimpan di iPhone itu).
+4. Mau bawa data dari Android? Di Android: Pengaturan → Buat backup → kirim ZIP ke iPhone (Drive/WhatsApp/AirDrop) → di web app pilih **Pulihkan dari cadangan**. Arahnya juga bisa sebaliknya.
+
+**Batasan dibanding Android:** tanpa widget; antrean analisa (saat offline/kuota habis) hanya diproses ketika aplikasi dibuka; data Android dan iPhone tidak sinkron otomatis (pindahkan lewat ZIP cadangan). Buat cadangan secara rutin karena iOS dapat menghapus data situs yang lama tidak dibuka bila belum dipasang ke Layar Utama.
+
+Pengembangan lokal: `cd web && npm ci && npm run dev` · tes `npm test` · build `npm run build`.
