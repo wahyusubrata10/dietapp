@@ -216,3 +216,16 @@ h3 { font-size: 16px; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Banner versi baru */
+.update-banner {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 45;
+  top: calc(env(safe-area-inset-top) + 8px); width: max-content; max-width: calc(100% - 32px);
+  display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 16px;
+  background: var(--primary); color: var(--primary-ink); font-size: 14px; font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); animation: fade 0.25s ease;
+}
+.update-banner button {
+  border: none; border-radius: 12px; padding: 8px 12px; min-height: 36px; font: inherit;
+  background: var(--primary-ink); color: var(--primary);
+}

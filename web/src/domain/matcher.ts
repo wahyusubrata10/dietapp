@@ -12,6 +12,16 @@ const STOPWORDS = new Set([
   'sedikit', 'setengah', 'satu', 'dua', 'isi', 'ala', 'khas', 'yang', 'berisi', 'bumbu', 'masak',
 ])
 
+/**
+ * Kata kepala hidangan / cara masak. Bila satu-satunya kata yang sama hanya kata-kata ini,
+ * nama dianggap berbeda ("sop kikil" ≠ "sop buah", "tahu goreng" ≠ "tempe goreng").
+ */
+const GENERIC = new Set([
+  'nasi', 'sup', 'roti', 'susu', 'kue', 'sayur', 'es', 'jus', 'mie', 'bubur', 'kopi', 'teh', 'sambal', 'saus',
+  'minuman', 'sate', 'ikan', 'goreng', 'bakar', 'rebus', 'kukus', 'panggang', 'kering', 'manis', 'asam', 'pedas', 'kuah', 'santan',
+  'oseng', 'balado', 'krim', 'segar', 'matang', 'mentah', 'tepung', 'crispy', 'original', 'campur', 'spesial',
+])
+
 const SYNONYMS: Record<string, string> = {
   suir: 'suwir', sisit: 'suwir', cabe: 'cabai', lombok: 'cabai', ijo: 'hijau', sambel: 'sambal', telor: 'telur',
   tempeh: 'tempe', toge: 'tauge', taoge: 'tauge', pete: 'petai', jering: 'jengkol', mi: 'mie', mee: 'mie',
@@ -84,7 +94,7 @@ export class FoodMatcher {
 
     let best: Match | null = null
     for (const key of this.keys) {
-      const score = this.similarity(normalized, queryTokens, key)
+      const score = this.similarity(normalized, queryTokens, key, true)
       if (score >= minScore && (!best || score > best.score || (score === best.score && key.text.length < best.reference.name.length))) {
         best = { reference: key.ref, score }
       }
@@ -99,7 +109,10 @@ export class FoodMatcher {
     const qTokens = meaningfulTokens(q)
     const scored = new Map<string, [FoodReference, number]>()
     for (const key of this.keys) {
-      const s = key.text === q ? 1 : key.text.startsWith(q) ? 0.9 : key.text.includes(q) ? 0.8 : this.similarity(q, qTokens, key) * 0.75
+      const s = key.text === q ? 1 : key.text.startsWith(q) ? 0.9 : key.text.includes(q) ? 0.8
+        // Semua kata makanan ini ada di ketikan ("seblak warung bu ani" → Seblak).
+        : key.tokens.size > 0 && [...key.tokens].every((t) => qTokens.has(t)) ? Math.max(0.6, this.similarity(q, qTokens, key, false) * 0.75)
+        : this.similarity(q, qTokens, key, false) * 0.75
       if (s >= 0.4) {
         const prev = scored.get(key.ref.id)
         if (!prev || s > prev[1]) scored.set(key.ref.id, [key.ref, s])
@@ -111,11 +124,19 @@ export class FoodMatcher {
       .map((x) => x[0])
   }
 
-  private similarity(normalized: string, queryTokens: Set<string>, key: Key): number {
+  /** strict (pencocokan hasil AI): tolak padanan yang hanya sama di kata umum. Pencarian manual tetap longgar. */
+  private similarity(normalized: string, queryTokens: Set<string>, key: Key, strict: boolean): number {
     if (key.tokens.size === 0) return 0
     let common = 0
-    for (const t of queryTokens) if (key.tokens.has(t)) common++
-    const dice = (2 * common) / (queryTokens.size + key.tokens.size)
+    let specificCommon = false
+    for (const t of queryTokens) {
+      if (!key.tokens.has(t)) continue
+      common++
+      if (!GENERIC.has(t)) specificCommon = true
+    }
+    let missingSpecific = false
+    for (const t of queryTokens) if (!GENERIC.has(t) && !key.tokens.has(t)) missingSpecific = true
+    const dice = strict && common > 0 && !specificCommon && missingSpecific ? 0 : (2 * common) / (queryTokens.size + key.tokens.size)
     const longest = Math.max(normalized.length, key.text.length)
     let typo = 0
     if (Math.min(normalized.length, key.text.length) >= 5 && Math.abs(normalized.length - key.text.length) <= longest * 0.12) {

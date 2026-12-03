@@ -9,6 +9,7 @@ import { History } from './ui/History'
 import { Home } from './ui/Home'
 import { Onboarding } from './ui/Onboarding'
 import { Settings } from './ui/Settings'
+import { UpdateBanner } from './ui/UpdateBanner'
 import { Weight } from './ui/Weight'
 import { navigate, useRoute } from './ui/util'
 
@@ -41,7 +42,7 @@ export function App() {
   useEffect(() => { if (ready) requestPersistence() }, [ready])
 
   if (ready === null) return null
-  if (!ready) return <><Onboarding onDone={() => { setReady(true); navigate('/beranda') }} /><ToastHost /></>
+  if (!ready) return <><Onboarding onDone={() => { setReady(true); navigate('/beranda') }} /><UpdateBanner /><ToastHost /></>
 
   let screen
   let tabs = true
@@ -68,6 +69,7 @@ export function App() {
           </nav>
         </div>
       )}
+      <UpdateBanner />
       <ToastHost />
     </>
   )

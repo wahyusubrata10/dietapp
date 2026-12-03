@@ -182,7 +182,7 @@ fun QuickAddContent(onAction: (QuickAction) -> Unit) {
             Triple(QuickAction.GALLERY, Icons.Filled.PhotoLibrary, Triple("Galeri", "Analisa foto lama", cs.tertiary)),
             Triple(QuickAction.BARCODE, Icons.Filled.QrCodeScanner, Triple("Scan barcode", "Produk kemasan", hc.food)),
             Triple(QuickAction.RELOG, Icons.Filled.Replay, Triple("Makan lagi", "Favorit & terakhir", cs.primary)),
-            Triple(QuickAction.MANUAL, Icons.Filled.EditNote, Triple("Manual", "Cari ±3.500 makanan", MacroColors.Carbs)),
+            Triple(QuickAction.MANUAL, Icons.Filled.EditNote, Triple("Manual", "Cari ±3.600 makanan", MacroColors.Carbs)),
             Triple(QuickAction.EXERCISE, Icons.AutoMirrored.Filled.DirectionsRun, Triple("Olahraga", "Tambah jatah makan", hc.exercise)),
             Triple(QuickAction.WEIGHT, Icons.Filled.MonitorWeight, Triple("Berat badan", "Timbang & tren", MacroColors.Protein)),
         )

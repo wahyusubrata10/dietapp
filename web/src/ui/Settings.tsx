@@ -3,6 +3,7 @@ import { exportBackup, importBackup } from '../data/backup'
 import { kvDelete, kvGet, kvSet, requestPersistence } from '../data/db'
 import { ANALYSIS_MODE, API_KEY, GeminiError, verifyApiKey } from '../data/gemini'
 import { getProfile, saveProfile } from '../data/profile'
+import { allUserFoods, deleteUserFood } from '../data/userFoods'
 import { calculateTarget } from '../domain/tdee'
 import { ACTIVITY, GOAL_LABEL, type ActivityLevel, type Goal, type Sex, type UserProfile } from '../domain/types'
 import { Field, Segmented, toast } from './components'
@@ -33,6 +34,7 @@ export function Settings() {
         <Segmented options={[['TELITI', 'Teliti'], ['CEPAT', 'Cepat']]} value={data.mode} onChange={(v) => kvSet(ANALYSIS_MODE, v)} />
         <div class="small">Teliti: lebih akurat, ±10–30 detik. Cepat: lebih singkat, sedikit kurang teliti.</div>
       </div>
+      <MyFoodsCard />
       <BackupCard />
       <div class="card col">
         <h3>Aplikasi di iPhone</h3>
@@ -44,6 +46,7 @@ export function Settings() {
           {!persisted && <button class="link" onClick={async () => setPersisted(await requestPersistence())}>Aktifkan</button>}
         </div>
         <div class="small">Semua data tersimpan di perangkat ini. Rutin buat cadangan agar aman bila HP diganti.</div>
+        <div class="small">Versi web {__APP_VERSION__}</div>
       </div>
     </div>
   )
@@ -165,6 +168,24 @@ function BackupCard() {
         Pulihkan dari cadangan
         <input type="file" accept=".zip,application/zip" hidden onChange={doImport} disabled={busy} />
       </label>
+    </div>
+  )
+}
+
+function MyFoodsCard() {
+  const [open, setOpen] = useState(false)
+  const foods = useLive(allUserFoods)
+  if (!foods || foods.length === 0) return null
+  return (
+    <div class="card col">
+      <div class="row between"><h3>⭐ Makanan saya ({foods.length})</h3><button class="link" onClick={() => setOpen(!open)}>{open ? 'Tutup' : 'Lihat'}</button></div>
+      <div class="small">Dari isian manual. Muncul di pencarian “Tambah makanan” dan dipakai saat mencocokkan hasil foto.</div>
+      {open && foods.map((f) => (
+        <div key={f.id} class="row between">
+          <div class="grow"><div class="ellipsis"><b>{f.name}</b></div><div class="small">{int(f.kcal)} kkal / 100 g · porsi {int(f.servingG)} g</div></div>
+          <button class="link" style={{ color: 'var(--danger)' }} aria-label={`Hapus ${f.name}`} onClick={() => confirm(`Hapus “${f.name}” dari Makanan saya?`) && deleteUserFood(f.id)}>Hapus</button>
+        </div>
+      ))}
     </div>
   )
 }

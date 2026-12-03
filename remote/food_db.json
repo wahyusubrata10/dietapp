@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "minAppVersionCode": 1,
  "note": "Nilai per 100 g bagian dapat dimakan. Sumber: TKPI (Tabel Komposisi Pangan Indonesia); REFERENSI = bahan dasar mengacu TKPI/USDA; POPULER = perkiraan makanan olahan populer; PERKIRAAN = dihitung dari bahan dasar + bumbu/cara masak. sugar = gula (g), sodium = natrium (mg). KEMASAN = dari informasi nilai gizi produk kemasan/gerai (perkiraan, resep bisa berubah; cek label). magnesium = magnesium (mg/100 g), perkiraan dari bahan utama (TKPI/USDA).",
  "categories": {
@@ -373,7 +373,10 @@
     "ubi rebus",
     "ubi kukus",
     "ubi",
-    "ubi cilembu"
+    "ubi cilembu",
+    "ubi jalar",
+    "sweet potato",
+    "ubi jalar kukus"
    ],
    "category": "karbo",
    "kcal": 115,
@@ -673,7 +676,9 @@
    "aliases": [
     "pasta",
     "spageti",
-    "makaroni rebus"
+    "spaghetti",
+    "spaghetti rebus",
+    "pasta rebus"
    ],
    "category": "karbo",
    "kcal": 158,
@@ -694,7 +699,10 @@
    "aliases": [
     "havermut",
     "bubur oat",
-    "oat"
+    "oat",
+    "bubur havermut",
+    "oatmeal",
+    "bubur oatmeal"
    ],
    "category": "karbo",
    "kcal": 71,
@@ -714,7 +722,9 @@
    "name": "Sereal dengan susu",
    "aliases": [
     "cereal",
-    "corn flakes"
+    "corn flakes",
+    "cornflakes dengan susu",
+    "sereal susu"
    ],
    "category": "karbo",
    "kcal": 110,
@@ -813,7 +823,12 @@
     "ayam crispy",
     "ayam krispi",
     "ayam goreng krispi",
-    "kfc"
+    "kfc",
+    "olive chicken",
+    "sabana",
+    "sabana fried chicken",
+    "chicken crush",
+    "ayam goreng tepung kaki lima"
    ],
    "category": "lauk_hewani",
    "kcal": 290,
@@ -832,7 +847,10 @@
    "id": "ayam_geprek",
    "name": "Ayam geprek",
    "aliases": [
-    "ayam geprek sambal bawang"
+    "ayam geprek sambal bawang",
+    "geprek bensu",
+    "ayam geprek bensu",
+    "ayam geprek keju"
    ],
    "category": "lauk_hewani",
    "kcal": 280,
@@ -877,7 +895,12 @@
     "dada ayam tanpa kulit",
     "ayam kukus",
     "chicken breast",
-    "dada ayam panggang"
+    "dada ayam panggang",
+    "dada ayam",
+    "ayam fillet",
+    "dada ayam sous vide",
+    "ayam sous vide",
+    "dada ayam kukus"
    ],
    "category": "lauk_hewani",
    "kcal": 165,
@@ -1831,7 +1854,8 @@
    "name": "Nugget ayam goreng",
    "aliases": [
     "nugget",
-    "chicken nugget"
+    "chicken nugget",
+    "nugget ayam"
    ],
    "category": "lauk_hewani",
    "kcal": 290,
@@ -2928,10 +2952,7 @@
   {
    "id": "sambal_goreng_labu",
    "name": "Sambal goreng labu",
-   "aliases": [
-    "sambal goreng krecek",
-    "krecek"
-   ],
+   "aliases": [],
    "category": "sayur",
    "kcal": 140,
    "protein": 3.0,
@@ -3214,8 +3235,7 @@
    "id": "sup_jagung",
    "name": "Sup jagung",
    "aliases": [
-    "sup krim jagung",
-    "cream soup"
+    "sup krim jagung"
    ],
    "category": "kuah",
    "kcal": 70,
@@ -4484,7 +4504,9 @@
    "aliases": [
     "air mineral",
     "air",
-    "water"
+    "water",
+    "aqua",
+    "air galon"
    ],
    "category": "minuman",
    "kcal": 0,
@@ -4550,7 +4572,10 @@
     "kopi tanpa gula",
     "americano",
     "espresso",
-    "kopi tubruk tanpa gula"
+    "kopi tubruk tanpa gula",
+    "kopi tubruk",
+    "kopi aceh",
+    "kopi gayo"
    ],
    "category": "minuman",
    "kcal": 2,
@@ -4572,7 +4597,10 @@
     "es kopi susu",
     "kopi kekinian",
     "kopi susu",
-    "latte gula aren"
+    "latte gula aren",
+    "kopi susu literan",
+    "es kopi susu kekinian",
+    "es kopi susu literan"
    ],
    "category": "minuman",
    "kcal": 80,
@@ -4719,7 +4747,9 @@
     "susu uht",
     "susu segar",
     "susu putih",
-    "milk"
+    "milk",
+    "susu sapi",
+    "fresh milk"
    ],
    "category": "susu_olahan",
    "kcal": 61,
@@ -5180,7 +5210,9 @@
    "aliases": [
     "donut",
     "donat gula",
-    "donat kentang"
+    "donat kentang",
+    "j co donut",
+    "dunkin donut"
    ],
    "category": "camilan",
    "kcal": 400,
@@ -5265,7 +5297,10 @@
    "aliases": [
     "ice cream",
     "eskrim",
-    "es puter"
+    "es puter",
+    "walls",
+    "es krim walls",
+    "es krim cup"
    ],
    "category": "camilan",
    "kcal": 207,
@@ -5616,8 +5651,7 @@
    "id": "sandwich",
    "name": "Sandwich",
    "aliases": [
-    "roti lapis",
-    "sandwich telur"
+    "roti lapis"
    ],
    "category": "hidangan",
    "kcal": 250,
@@ -5734,7 +5768,8 @@
    "id": "beras_putih_mentah",
    "name": "Beras putih (mentah)",
    "aliases": [
-    "beras"
+    "beras",
+    "beras putih"
    ],
    "category": "karbo",
    "kcal": 357,
@@ -6084,7 +6119,9 @@
    "name": "Ketan putih kukus",
    "aliases": [
     "ketan",
-    "nasi ketan"
+    "nasi ketan",
+    "pulut",
+    "nasi pulut"
    ],
    "category": "karbo",
    "kcal": 159,
@@ -6298,7 +6335,11 @@
   {
    "id": "makaroni_matang",
    "name": "Makaroni (matang)",
-   "aliases": [],
+   "aliases": [
+    "makaroni",
+    "macaroni",
+    "makaroni rebus"
+   ],
    "category": "karbo",
    "kcal": 155,
    "protein": 5.8,
@@ -6394,7 +6435,9 @@
    "name": "Tortilla",
    "aliases": [
     "kulit tortila",
-    "wrap"
+    "wrap",
+    "tortilla wrap",
+    "kulit tortilla"
    ],
    "category": "karbo",
    "kcal": 296,
@@ -6470,7 +6513,10 @@
    "name": "Oat (mentah)",
    "aliases": [
     "oatmeal kering",
-    "rolled oat"
+    "rolled oat",
+    "instant oat",
+    "oat instan",
+    "quick oat"
    ],
    "category": "karbo",
    "kcal": 382,
@@ -8960,7 +9006,10 @@
    "name": "Sayap ayam goreng",
    "aliases": [
     "sayap goreng",
-    "chicken wings"
+    "chicken wings",
+    "wingstop",
+    "sayap ayam",
+    "ayam wings"
    ],
    "category": "lauk_hewani",
    "kcal": 288,
@@ -9000,7 +9049,9 @@
    "name": "Ceker ayam rebus",
    "aliases": [
     "ceker",
-    "kaki ayam"
+    "kaki ayam",
+    "ceker ayam",
+    "ceker rebus"
    ],
    "category": "lauk_hewani",
    "kcal": 210,
@@ -9059,7 +9110,10 @@
    "name": "Usus ayam goreng",
    "aliases": [
     "usus goreng",
-    "usus krispi"
+    "usus krispi",
+    "usus crispy",
+    "usus goreng tepung",
+    "usus ayam crispy"
    ],
    "category": "lauk_hewani",
    "kcal": 302,
@@ -9079,7 +9133,13 @@
    "name": "Daging sapi has (mentah)",
    "aliases": [
     "daging sapi mentah",
-    "has dalam"
+    "has dalam",
+    "has luar",
+    "daging sapi has dalam",
+    "daging sapi has luar",
+    "tenderloin",
+    "tenderloin sapi",
+    "sirloin sapi mentah"
    ],
    "category": "lauk_hewani",
    "kcal": 152,
@@ -9540,7 +9600,9 @@
    "name": "Ikan patin",
    "aliases": [
     "patin",
-    "ikan patin rebus"
+    "ikan patin rebus",
+    "patin segar",
+    "ikan patin mentah"
    ],
    "category": "lauk_hewani",
    "kcal": 135,
@@ -9638,7 +9700,9 @@
    "name": "Ikan dori",
    "aliases": [
     "dori",
-    "fillet dori"
+    "fillet dori",
+    "ikan dori mentah",
+    "dori fillet"
    ],
    "category": "lauk_hewani",
    "kcal": 74,
@@ -9658,7 +9722,9 @@
    "name": "Ikan dori goreng tepung",
    "aliases": [
     "dori crispy",
-    "fish and chips ikan"
+    "fish and chips ikan",
+    "dori goreng tepung",
+    "dori tepung"
    ],
    "category": "lauk_hewani",
    "kcal": 225,
@@ -9678,7 +9744,9 @@
    "name": "Ikan salmon mentah",
    "aliases": [
     "salmon sashimi",
-    "salmon mentah"
+    "salmon mentah",
+    "ikan salmon",
+    "salmon fillet"
    ],
    "category": "lauk_hewani",
    "kcal": 197,
@@ -9697,7 +9765,9 @@
    "id": "ikan_teri_goreng",
    "name": "Ikan teri goreng",
    "aliases": [
-    "teri nasi goreng"
+    "teri nasi goreng",
+    "ikan bilis",
+    "bilis goreng"
    ],
    "category": "lauk_hewani",
    "kcal": 324,
@@ -9793,7 +9863,8 @@
    "name": "Ikan sarden kaleng",
    "aliases": [
     "sarden",
-    "sardines"
+    "sardines",
+    "ikan sarden"
    ],
    "category": "lauk_hewani",
    "kcal": 183,
@@ -10098,7 +10169,8 @@
    "id": "susu_uht_full_cream",
    "name": "Susu UHT full cream",
    "aliases": [
-    "susu kotak"
+    "susu kotak",
+    "susu ultra"
    ],
    "category": "susu_olahan",
    "kcal": 61,
@@ -10407,7 +10479,9 @@
    "id": "selai_kacang",
    "name": "Selai kacang",
    "aliases": [
-    "peanut butter"
+    "peanut butter",
+    "mentega kacang",
+    "selai kacang tanah"
    ],
    "category": "sambal_saus",
    "kcal": 630,
@@ -11293,7 +11367,9 @@
    "id": "nasi_padang",
    "name": "Nasi padang",
    "aliases": [
-    "nasi padang rendang"
+    "nasi padang rendang",
+    "nasi kapau",
+    "nasi ramas padang"
    ],
    "category": "hidangan",
    "kcal": 194,
@@ -12592,7 +12668,9 @@
    "name": "Mie gacoan",
    "aliases": [
     "mie pedas",
-    "mie setan"
+    "mie setan",
+    "mie iblis",
+    "mie iblis gacoan"
    ],
    "category": "hidangan",
    "kcal": 209,
@@ -15156,7 +15234,10 @@
    "id": "daging_burger_patty",
    "name": "Daging burger patty",
    "aliases": [
-    "patty sapi"
+    "patty sapi",
+    "beef burger patty",
+    "patty burger",
+    "beef patty"
    ],
    "category": "lauk_hewani",
    "kcal": 264,
@@ -19615,7 +19696,10 @@
    "id": "matcha_latte",
    "name": "Matcha latte",
    "aliases": [
-    "green tea latte"
+    "green tea latte",
+    "matcha",
+    "minuman matcha",
+    "hot matcha"
    ],
    "category": "minuman",
    "kcal": 80,
@@ -20514,7 +20598,10 @@
   {
    "id": "teh_susu_boba",
    "name": "Teh susu boba",
-   "aliases": [],
+   "aliases": [
+    "gong cha",
+    "gong cha milk tea"
+   ],
    "category": "minuman",
    "kcal": 93,
    "protein": 0.8,
@@ -40626,7 +40713,10 @@
    "name": "Udon kuah",
    "aliases": [
     "kake udon",
-    "udon soup"
+    "udon soup",
+    "marugame udon",
+    "marugame",
+    "udon"
    ],
    "category": "hidangan",
    "kcal": 93,
@@ -42158,7 +42248,11 @@
    "id": "ribeye_steak",
    "name": "Ribeye steak",
    "aliases": [
-    "steak ribeye"
+    "steak ribeye",
+    "rib eye",
+    "ribeye",
+    "rib eye steak",
+    "steak rib eye"
    ],
    "category": "lauk_hewani",
    "kcal": 280,
@@ -43281,7 +43375,9 @@
    "id": "kue_lapis_surabaya",
    "name": "Kue lapis surabaya",
    "aliases": [
-    "lapis surabaya"
+    "lapis surabaya",
+    "spiku",
+    "spekuk"
    ],
    "category": "camilan",
    "kcal": 400,
@@ -47793,7 +47889,10 @@
    "name": "Ikan tuna sirip kuning",
    "aliases": [
     "tuna segar",
-    "yellowfin"
+    "yellowfin",
+    "ikan tuna",
+    "tuna fillet",
+    "ikan tuna mentah"
    ],
    "category": "lauk_hewani",
    "kcal": 100,
@@ -48409,7 +48508,10 @@
    "name": "Krim kental",
    "aliases": [
     "heavy cream",
-    "whipping cream cair"
+    "whipping cream cair",
+    "whipping cream",
+    "krim masak",
+    "cooking cream"
    ],
    "category": "susu_olahan",
    "kcal": 346,
@@ -48524,7 +48626,9 @@
    "name": "Santan instan",
    "aliases": [
     "kara",
-    "santan kemasan"
+    "santan kemasan",
+    "santan kara",
+    "kara santan"
    ],
    "category": "minyak_lemak",
    "kcal": 200,
@@ -49077,7 +49181,8 @@
    "id": "mie_kering_matang",
    "name": "Mie kering (matang)",
    "aliases": [
-    "mie kering rebus"
+    "mie kering rebus",
+    "mie kering"
    ],
    "category": "karbo",
    "kcal": 136,
@@ -51340,7 +51445,9 @@
    "id": "thousand_island",
    "name": "Thousand island",
    "aliases": [
-    "saus thousand island"
+    "saus thousand island",
+    "salad dressing",
+    "dressing salad"
    ],
    "category": "sambal_saus",
    "kcal": 379,
@@ -73589,6 +73696,1804 @@
    "servingLabel": "1 porsi",
    "source": "PERKIRAAN",
    "magnesium": 43.0
+  },
+  {
+   "id": "ikan_nila_mentah",
+   "name": "Ikan nila (mentah)",
+   "aliases": [
+    "ikan nila",
+    "nila",
+    "ikan nila segar",
+    "ikan nila fillet"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 89,
+   "protein": 18.7,
+   "carbs": 0,
+   "fat": 1.0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 52,
+   "servingG": 100,
+   "servingLabel": "1 ekor sedang (bagian dimakan)",
+   "source": "TKPI",
+   "magnesium": 27
+  },
+  {
+   "id": "ikan_lele_mentah",
+   "name": "Ikan lele (mentah)",
+   "aliases": [
+    "ikan lele",
+    "lele segar"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 84,
+   "protein": 14.8,
+   "carbs": 0,
+   "fat": 2.3,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 43,
+   "servingG": 100,
+   "servingLabel": "1 ekor sedang (bagian dimakan)",
+   "source": "TKPI",
+   "magnesium": 23
+  },
+  {
+   "id": "ikan_gurame_mentah",
+   "name": "Ikan gurame (mentah)",
+   "aliases": [
+    "ikan gurame",
+    "gurame",
+    "ikan gurame segar"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 133,
+   "protein": 19.0,
+   "carbs": 0,
+   "fat": 6.3,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 60,
+   "servingG": 150,
+   "servingLabel": "1 potong besar",
+   "source": "TKPI",
+   "magnesium": 25
+  },
+  {
+   "id": "ikan_mas_mentah",
+   "name": "Ikan mas (mentah)",
+   "aliases": [
+    "ikan mas segar",
+    "ikan karper"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 86,
+   "protein": 16.0,
+   "carbs": 0,
+   "fat": 2.0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 49,
+   "servingG": 100,
+   "servingLabel": "1 potong",
+   "source": "TKPI",
+   "magnesium": 29
+  },
+  {
+   "id": "ikan_kembung_mentah",
+   "name": "Ikan kembung (mentah)",
+   "aliases": [
+    "ikan kembung",
+    "kembung",
+    "ikan kembung segar"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 112,
+   "protein": 21.3,
+   "carbs": 0,
+   "fat": 3.4,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 90,
+   "servingG": 80,
+   "servingLabel": "1 ekor sedang",
+   "source": "TKPI",
+   "magnesium": 30
+  },
+  {
+   "id": "ikan_tongkol_mentah",
+   "name": "Ikan tongkol (mentah)",
+   "aliases": [
+    "tongkol segar"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 117,
+   "protein": 25.0,
+   "carbs": 0,
+   "fat": 1.5,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 40,
+   "servingG": 100,
+   "servingLabel": "1 potong",
+   "source": "TKPI",
+   "magnesium": 33
+  },
+  {
+   "id": "ikan_bandeng_mentah",
+   "name": "Ikan bandeng (mentah)",
+   "aliases": [
+    "ikan bandeng",
+    "bandeng",
+    "bandeng segar"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 129,
+   "protein": 20.0,
+   "carbs": 0,
+   "fat": 4.8,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 67,
+   "servingG": 100,
+   "servingLabel": "1 potong",
+   "source": "TKPI",
+   "magnesium": 25
+  },
+  {
+   "id": "ikan_baronang_mentah",
+   "name": "Ikan baronang (mentah)",
+   "aliases": [
+    "ikan baronang"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 110,
+   "protein": 19.0,
+   "carbs": 0,
+   "fat": 3.5,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 70,
+   "servingG": 100,
+   "servingLabel": "1 ekor kecil",
+   "source": "REFERENSI",
+   "magnesium": 30
+  },
+  {
+   "id": "ikan_selar_mentah",
+   "name": "Ikan selar (mentah)",
+   "aliases": [
+    "ikan selar"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 100,
+   "protein": 18.8,
+   "carbs": 0,
+   "fat": 2.2,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 80,
+   "servingG": 80,
+   "servingLabel": "1 ekor",
+   "source": "TKPI",
+   "magnesium": 30
+  },
+  {
+   "id": "ikan_layang_mentah",
+   "name": "Ikan layang (mentah)",
+   "aliases": [
+    "ikan layang",
+    "layang",
+    "ikan layang segar"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 109,
+   "protein": 22.0,
+   "carbs": 0,
+   "fat": 1.7,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 80,
+   "servingG": 80,
+   "servingLabel": "1 ekor",
+   "source": "TKPI",
+   "magnesium": 30
+  },
+  {
+   "id": "ikan_bawal_mentah",
+   "name": "Ikan bawal (mentah)",
+   "aliases": [
+    "bawal",
+    "bawal segar"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 96,
+   "protein": 19.0,
+   "carbs": 0,
+   "fat": 1.7,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 70,
+   "servingG": 100,
+   "servingLabel": "1 potong",
+   "source": "TKPI",
+   "magnesium": 28
+  },
+  {
+   "id": "crab_stick",
+   "name": "Crab stick",
+   "aliases": [
+    "crabstick",
+    "kani",
+    "kanikama",
+    "kepiting tiruan"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 95,
+   "protein": 7.6,
+   "carbs": 15,
+   "fat": 0.5,
+   "fiber": 0.5,
+   "sugar": 5,
+   "sodium": 840,
+   "servingG": 40,
+   "servingLabel": "3 batang",
+   "source": "KEMASAN",
+   "magnesium": 30
+  },
+  {
+   "id": "ayam_utuh_mentah",
+   "name": "Ayam utuh dengan kulit (mentah)",
+   "aliases": [
+    "ayam utuh",
+    "ayam broiler",
+    "ayam potong mentah"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 215,
+   "protein": 18.6,
+   "carbs": 0,
+   "fat": 15.0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 70,
+   "servingG": 100,
+   "servingLabel": "1 potong sedang",
+   "source": "REFERENSI",
+   "magnesium": 20
+  },
+  {
+   "id": "ayam_rebus_kulit",
+   "name": "Ayam rebus dengan kulit",
+   "aliases": [
+    "ayam rebus berkulit"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 220,
+   "protein": 25.0,
+   "carbs": 0,
+   "fat": 13.0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 75,
+   "servingG": 100,
+   "servingLabel": "1 potong sedang",
+   "source": "REFERENSI",
+   "magnesium": 21
+  },
+  {
+   "id": "paha_ayam_fillet_matang",
+   "name": "Paha ayam fillet tanpa kulit (matang)",
+   "aliases": [
+    "paha ayam fillet",
+    "fillet paha ayam",
+    "boneless paha"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 175,
+   "protein": 24.0,
+   "carbs": 0,
+   "fat": 8.5,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 90,
+   "servingG": 100,
+   "servingLabel": "1 potong",
+   "source": "REFERENSI",
+   "magnesium": 24
+  },
+  {
+   "id": "sandung_lamur_mentah",
+   "name": "Sandung lamur (mentah)",
+   "aliases": [
+    "sandung lamur",
+    "brisket",
+    "brisket sapi"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 250,
+   "protein": 17.0,
+   "carbs": 0,
+   "fat": 20.0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 70,
+   "servingG": 100,
+   "servingLabel": "1 potong",
+   "source": "REFERENSI",
+   "magnesium": 18
+  },
+  {
+   "id": "daging_sengkel_mentah",
+   "name": "Daging sengkel (mentah)",
+   "aliases": [
+    "sengkel",
+    "daging sengkel",
+    "shank sapi"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 150,
+   "protein": 21.0,
+   "carbs": 0,
+   "fat": 7.0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 65,
+   "servingG": 100,
+   "servingLabel": "1 potong",
+   "source": "REFERENSI",
+   "magnesium": 20
+  },
+  {
+   "id": "iga_kambing_matang",
+   "name": "Iga kambing (matang)",
+   "aliases": [
+    "iga kambing",
+    "iga kambing bakar",
+    "lamb ribs"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 280,
+   "protein": 17.0,
+   "carbs": 0,
+   "fat": 23.0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 75,
+   "servingG": 100,
+   "servingLabel": "2 potong",
+   "source": "REFERENSI",
+   "magnesium": 20
+  },
+  {
+   "id": "kambing_guling",
+   "name": "Kambing guling",
+   "aliases": [
+    "kambing guling",
+    "kambing panggang utuh"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 230,
+   "protein": 26.0,
+   "carbs": 1,
+   "fat": 14.0,
+   "fiber": 0,
+   "sugar": 0.5,
+   "sodium": 300,
+   "servingG": 100,
+   "servingLabel": "1 porsi daging",
+   "source": "POPULER",
+   "magnesium": 22
+  },
+  {
+   "id": "nasi_goreng_mawut",
+   "name": "Nasi goreng mawut",
+   "aliases": [
+    "nasgor mawut",
+    "nasi mawut",
+    "nasi goreng magelangan",
+    "magelangan"
+   ],
+   "category": "hidangan",
+   "kcal": 175,
+   "protein": 6.0,
+   "carbs": 24,
+   "fat": 6.0,
+   "fiber": 1.0,
+   "sugar": 2,
+   "sodium": 450,
+   "servingG": 300,
+   "servingLabel": "1 piring",
+   "source": "PERKIRAAN",
+   "magnesium": 15
+  },
+  {
+   "id": "nasi_lengko",
+   "name": "Nasi lengko",
+   "aliases": [
+    "lengko",
+    "sega lengko"
+   ],
+   "category": "hidangan",
+   "kcal": 160,
+   "protein": 5.5,
+   "carbs": 22,
+   "fat": 5.5,
+   "fiber": 2.0,
+   "sugar": 3,
+   "sodium": 250,
+   "servingG": 350,
+   "servingLabel": "1 piring",
+   "source": "PERKIRAAN",
+   "magnesium": 30
+  },
+  {
+   "id": "nasi_bento",
+   "name": "Nasi bento",
+   "aliases": [
+    "bento",
+    "nasi bento ayam",
+    "bento box"
+   ],
+   "category": "hidangan",
+   "kcal": 165,
+   "protein": 8.0,
+   "carbs": 22,
+   "fat": 5.0,
+   "fiber": 1.0,
+   "sugar": 3,
+   "sodium": 380,
+   "servingG": 350,
+   "servingLabel": "1 kotak",
+   "source": "PERKIRAAN",
+   "magnesium": 15
+  },
+  {
+   "id": "nasi_pindang_kudus",
+   "name": "Nasi pindang kudus",
+   "aliases": [
+    "nasi pindang",
+    "pindang kerbau",
+    "pindang kudus"
+   ],
+   "category": "hidangan",
+   "kcal": 140,
+   "protein": 7.0,
+   "carbs": 17,
+   "fat": 5.0,
+   "fiber": 0.8,
+   "sugar": 1,
+   "sodium": 330,
+   "servingG": 350,
+   "servingLabel": "1 piring",
+   "source": "PERKIRAAN",
+   "magnesium": 15
+  },
+  {
+   "id": "mie_yamin",
+   "name": "Mie yamin",
+   "aliases": [
+    "bakmi yamin",
+    "yamien",
+    "mie yamin manis",
+    "mie yamin asin"
+   ],
+   "category": "hidangan",
+   "kcal": 210,
+   "protein": 9.0,
+   "carbs": 27,
+   "fat": 7.0,
+   "fiber": 1.2,
+   "sugar": 4,
+   "sodium": 520,
+   "servingG": 300,
+   "servingLabel": "1 mangkuk",
+   "source": "POPULER",
+   "magnesium": 20
+  },
+  {
+   "id": "lomie",
+   "name": "Lomie",
+   "aliases": [
+    "lo mie",
+    "mie kangkung lomie",
+    "lomie bogor"
+   ],
+   "category": "hidangan",
+   "kcal": 110,
+   "protein": 5.0,
+   "carbs": 14,
+   "fat": 3.5,
+   "fiber": 0.5,
+   "sugar": 1,
+   "sodium": 450,
+   "servingG": 450,
+   "servingLabel": "1 mangkuk",
+   "source": "POPULER",
+   "magnesium": 10
+  },
+  {
+   "id": "bakmi_jawa_goreng",
+   "name": "Bakmi jawa goreng",
+   "aliases": [
+    "bakmie jawa",
+    "bakmi jowo",
+    "bakmi goreng jawa",
+    "mie jawa"
+   ],
+   "category": "hidangan",
+   "kcal": 190,
+   "protein": 7.0,
+   "carbs": 25,
+   "fat": 7.0,
+   "fiber": 1.2,
+   "sugar": 3,
+   "sodium": 480,
+   "servingG": 300,
+   "servingLabel": "1 piring",
+   "source": "POPULER",
+   "magnesium": 15
+  },
+  {
+   "id": "mie_sop_medan",
+   "name": "Mie sop medan",
+   "aliases": [
+    "mie sop",
+    "mi sop medan",
+    "mie sop ayam medan"
+   ],
+   "category": "hidangan",
+   "kcal": 80,
+   "protein": 4.0,
+   "carbs": 11,
+   "fat": 2.0,
+   "fiber": 0.5,
+   "sugar": 0.5,
+   "sodium": 380,
+   "servingG": 450,
+   "servingLabel": "1 mangkuk",
+   "source": "POPULER",
+   "magnesium": 8
+  },
+  {
+   "id": "mie_koba",
+   "name": "Mie koba",
+   "aliases": [
+    "mi koba",
+    "mie koba bangka"
+   ],
+   "category": "hidangan",
+   "kcal": 90,
+   "protein": 4.0,
+   "carbs": 12,
+   "fat": 2.5,
+   "fiber": 0.4,
+   "sugar": 0.5,
+   "sodium": 400,
+   "servingG": 400,
+   "servingLabel": "1 mangkuk",
+   "source": "POPULER",
+   "magnesium": 12
+  },
+  {
+   "id": "mie_jebew",
+   "name": "Mie jebew",
+   "aliases": [
+    "mi jebew",
+    "mie pedas jebew"
+   ],
+   "category": "hidangan",
+   "kcal": 180,
+   "protein": 5.0,
+   "carbs": 24,
+   "fat": 7.0,
+   "fiber": 1.0,
+   "sugar": 2,
+   "sodium": 600,
+   "servingG": 250,
+   "servingLabel": "1 porsi",
+   "source": "POPULER",
+   "magnesium": 12
+  },
+  {
+   "id": "shakshuka",
+   "name": "Shakshuka",
+   "aliases": [
+    "telur saus tomat",
+    "eggs in tomato sauce"
+   ],
+   "category": "hidangan",
+   "kcal": 105,
+   "protein": 6.5,
+   "carbs": 6,
+   "fat": 6.5,
+   "fiber": 1.5,
+   "sugar": 4,
+   "sodium": 300,
+   "servingG": 250,
+   "servingLabel": "1 porsi",
+   "source": "REFERENSI",
+   "magnesium": 15
+  },
+  {
+   "id": "ayam_tuturuga",
+   "name": "Ayam tuturuga",
+   "aliases": [
+    "tuturuga",
+    "ayam kuah kuning manado"
+   ],
+   "category": "hidangan",
+   "kcal": 170,
+   "protein": 14.0,
+   "carbs": 4,
+   "fat": 11.0,
+   "fiber": 0.8,
+   "sugar": 1.5,
+   "sodium": 350,
+   "servingG": 200,
+   "servingLabel": "1 porsi",
+   "source": "PERKIRAAN",
+   "magnesium": 20
+  },
+  {
+   "id": "sop_kikil",
+   "name": "Sop kikil",
+   "aliases": [
+    "sup kikil",
+    "soto kikil",
+    "kikil kuah"
+   ],
+   "category": "kuah",
+   "kcal": 90,
+   "protein": 9.0,
+   "carbs": 2,
+   "fat": 5.0,
+   "fiber": 0.3,
+   "sugar": 0.5,
+   "sodium": 330,
+   "servingG": 350,
+   "servingLabel": "1 mangkuk",
+   "source": "PERKIRAAN",
+   "magnesium": 6
+  },
+  {
+   "id": "sup_krim",
+   "name": "Sup krim",
+   "aliases": [
+    "cream soup",
+    "sup krim ayam",
+    "creamy soup"
+   ],
+   "category": "kuah",
+   "kcal": 75,
+   "protein": 2.5,
+   "carbs": 7,
+   "fat": 4.2,
+   "fiber": 0.4,
+   "sugar": 1.5,
+   "sodium": 380,
+   "servingG": 250,
+   "servingLabel": "1 mangkuk",
+   "source": "REFERENSI",
+   "magnesium": 6
+  },
+  {
+   "id": "sambal_goreng_krecek",
+   "name": "Sambal goreng krecek",
+   "aliases": [
+    "sambal krecek",
+    "krecek",
+    "gudeg krecek",
+    "krecek pedas"
+   ],
+   "category": "sambal_saus",
+   "kcal": 160,
+   "protein": 6.0,
+   "carbs": 8,
+   "fat": 12.0,
+   "fiber": 1.0,
+   "sugar": 3,
+   "sodium": 450,
+   "servingG": 50,
+   "servingLabel": "2 sdm",
+   "source": "PERKIRAAN",
+   "magnesium": 12
+  },
+  {
+   "id": "tempe_kukus",
+   "name": "Tempe kukus",
+   "aliases": [
+    "tempe rebus",
+    "tempe kukus polos",
+    "steamed tempeh"
+   ],
+   "category": "lauk_nabati",
+   "kcal": 195,
+   "protein": 19.0,
+   "carbs": 9,
+   "fat": 8.0,
+   "fiber": 1.4,
+   "sugar": 0,
+   "sodium": 9,
+   "servingG": 50,
+   "servingLabel": "1 potong",
+   "source": "TKPI",
+   "magnesium": 80
+  },
+  {
+   "id": "california_roll",
+   "name": "California roll",
+   "aliases": [
+    "sushi california",
+    "california maki"
+   ],
+   "category": "hidangan",
+   "kcal": 145,
+   "protein": 4.0,
+   "carbs": 24,
+   "fat": 3.5,
+   "fiber": 1.0,
+   "sugar": 4,
+   "sodium": 350,
+   "servingG": 150,
+   "servingLabel": "6 potong",
+   "source": "REFERENSI",
+   "magnesium": 15
+  },
+  {
+   "id": "salad_tuna",
+   "name": "Salad tuna",
+   "aliases": [
+    "tuna salad",
+    "salad tuna mayo"
+   ],
+   "category": "hidangan",
+   "kcal": 150,
+   "protein": 12.0,
+   "carbs": 4,
+   "fat": 9.5,
+   "fiber": 1.5,
+   "sugar": 2,
+   "sodium": 320,
+   "servingG": 200,
+   "servingLabel": "1 mangkuk",
+   "source": "REFERENSI",
+   "magnesium": 20
+  },
+  {
+   "id": "sandwich_telur",
+   "name": "Sandwich telur",
+   "aliases": [
+    "egg sandwich",
+    "roti isi telur",
+    "egg mayo sandwich"
+   ],
+   "category": "hidangan",
+   "kcal": 230,
+   "protein": 10.0,
+   "carbs": 22,
+   "fat": 11.0,
+   "fiber": 1.2,
+   "sugar": 3,
+   "sodium": 380,
+   "servingG": 150,
+   "servingLabel": "1 buah",
+   "source": "POPULER",
+   "magnesium": 15
+  },
+  {
+   "id": "kedelai_kering",
+   "name": "Kedelai (kering)",
+   "aliases": [
+    "kedelai",
+    "kacang kedelai",
+    "biji kedelai"
+   ],
+   "category": "lauk_nabati",
+   "kcal": 381,
+   "protein": 40.4,
+   "carbs": 24.9,
+   "fat": 16.7,
+   "fiber": 9.3,
+   "sugar": 7.3,
+   "sodium": 2,
+   "servingG": 30,
+   "servingLabel": "3 sdm",
+   "source": "TKPI",
+   "magnesium": 228
+  },
+  {
+   "id": "roti_sisir",
+   "name": "Roti sisir mentega",
+   "aliases": [
+    "roti sisir",
+    "roti sisir mentega gula"
+   ],
+   "category": "camilan",
+   "kcal": 330,
+   "protein": 7.0,
+   "carbs": 50,
+   "fat": 11.0,
+   "fiber": 1.5,
+   "sugar": 15,
+   "sodium": 300,
+   "servingG": 60,
+   "servingLabel": "2 sisir",
+   "source": "POPULER",
+   "magnesium": 15
+  },
+  {
+   "id": "roti_gambang",
+   "name": "Roti gambang",
+   "aliases": [
+    "gambang",
+    "roti ganjel rel",
+    "roti kayu manis gambang"
+   ],
+   "category": "camilan",
+   "kcal": 300,
+   "protein": 6.0,
+   "carbs": 60,
+   "fat": 4.0,
+   "fiber": 2.0,
+   "sugar": 25,
+   "sodium": 200,
+   "servingG": 60,
+   "servingLabel": "1 potong",
+   "source": "POPULER",
+   "magnesium": 20
+  },
+  {
+   "id": "roti_unyil",
+   "name": "Roti unyil",
+   "aliases": [
+    "roti mini",
+    "roti unyil bogor"
+   ],
+   "category": "camilan",
+   "kcal": 300,
+   "protein": 8.0,
+   "carbs": 48,
+   "fat": 8.0,
+   "fiber": 1.5,
+   "sugar": 12,
+   "sodium": 300,
+   "servingG": 15,
+   "servingLabel": "1 buah",
+   "source": "POPULER",
+   "magnesium": 15
+  },
+  {
+   "id": "roti_keju",
+   "name": "Roti keju",
+   "aliases": [
+    "roti isi keju",
+    "roti manis keju",
+    "cheese bun"
+   ],
+   "category": "camilan",
+   "kcal": 320,
+   "protein": 10.0,
+   "carbs": 45,
+   "fat": 11.0,
+   "fiber": 1.5,
+   "sugar": 12,
+   "sodium": 400,
+   "servingG": 70,
+   "servingLabel": "1 buah",
+   "source": "POPULER",
+   "magnesium": 18
+  },
+  {
+   "id": "roti_jala",
+   "name": "Roti jala",
+   "aliases": [
+    "roti kirai",
+    "roti jala kari"
+   ],
+   "category": "karbo",
+   "kcal": 210,
+   "protein": 6.0,
+   "carbs": 30,
+   "fat": 7.0,
+   "fiber": 0.8,
+   "sugar": 3,
+   "sodium": 150,
+   "servingG": 60,
+   "servingLabel": "3 lembar",
+   "source": "POPULER",
+   "magnesium": 12
+  },
+  {
+   "id": "korean_garlic_bread",
+   "name": "Korean garlic bread",
+   "aliases": [
+    "roti bawang korea",
+    "garlic cream cheese bread"
+   ],
+   "category": "camilan",
+   "kcal": 370,
+   "protein": 8.0,
+   "carbs": 38,
+   "fat": 21.0,
+   "fiber": 1.2,
+   "sugar": 12,
+   "sodium": 400,
+   "servingG": 100,
+   "servingLabel": "1 buah",
+   "source": "POPULER",
+   "magnesium": 18
+  },
+  {
+   "id": "creme_brulee",
+   "name": "Crème brûlée",
+   "aliases": [
+    "creme brulee",
+    "krim brulee"
+   ],
+   "category": "camilan",
+   "kcal": 290,
+   "protein": 4.5,
+   "carbs": 25,
+   "fat": 19.0,
+   "fiber": 0,
+   "sugar": 24,
+   "sodium": 50,
+   "servingG": 100,
+   "servingLabel": "1 ramekin",
+   "source": "REFERENSI",
+   "magnesium": 10
+  },
+  {
+   "id": "uli_bakar",
+   "name": "Uli bakar",
+   "aliases": [
+    "ulen",
+    "uli",
+    "ulen bakar",
+    "uli ketan"
+   ],
+   "category": "camilan",
+   "kcal": 230,
+   "protein": 4.0,
+   "carbs": 45,
+   "fat": 4.0,
+   "fiber": 1.0,
+   "sugar": 1,
+   "sodium": 80,
+   "servingG": 60,
+   "servingLabel": "2 potong",
+   "source": "POPULER",
+   "magnesium": 20
+  },
+  {
+   "id": "lanting",
+   "name": "Lanting",
+   "aliases": [
+    "lanting kebumen",
+    "klanting"
+   ],
+   "category": "camilan",
+   "kcal": 450,
+   "protein": 1.5,
+   "carbs": 65,
+   "fat": 20.0,
+   "fiber": 2.0,
+   "sugar": 2,
+   "sodium": 300,
+   "servingG": 30,
+   "servingLabel": "1 genggam",
+   "source": "POPULER",
+   "magnesium": 20
+  },
+  {
+   "id": "brem",
+   "name": "Brem",
+   "aliases": [
+    "brem madiun",
+    "brem padat"
+   ],
+   "category": "camilan",
+   "kcal": 380,
+   "protein": 1.0,
+   "carbs": 90,
+   "fat": 0.5,
+   "fiber": 0.5,
+   "sugar": 60,
+   "sodium": 10,
+   "servingG": 20,
+   "servingLabel": "2 keping",
+   "source": "POPULER",
+   "magnesium": 10
+  },
+  {
+   "id": "amparan_tatak",
+   "name": "Amparan tatak",
+   "aliases": [
+    "amparan tatak pisang",
+    "kue amparan tatak"
+   ],
+   "category": "camilan",
+   "kcal": 230,
+   "protein": 3.0,
+   "carbs": 38,
+   "fat": 7.5,
+   "fiber": 1.2,
+   "sugar": 18,
+   "sodium": 60,
+   "servingG": 80,
+   "servingLabel": "1 potong",
+   "source": "POPULER",
+   "magnesium": 18
+  },
+  {
+   "id": "pisang_cokelat_piscok",
+   "name": "Pisang cokelat (piscok)",
+   "aliases": [
+    "piscok",
+    "pisang coklat",
+    "pisang cokelat",
+    "pisang coklat lumer"
+   ],
+   "category": "camilan",
+   "kcal": 300,
+   "protein": 3.5,
+   "carbs": 42,
+   "fat": 13.0,
+   "fiber": 2.0,
+   "sugar": 18,
+   "sodium": 120,
+   "servingG": 60,
+   "servingLabel": "1 buah",
+   "source": "POPULER",
+   "magnesium": 30
+  },
+  {
+   "id": "buah_kering_campur",
+   "name": "Buah kering campur",
+   "aliases": [
+    "buah kering",
+    "dried fruit",
+    "mixed dried fruit"
+   ],
+   "category": "buah",
+   "kcal": 330,
+   "protein": 3.0,
+   "carbs": 80,
+   "fat": 0.5,
+   "fiber": 7.0,
+   "sugar": 60,
+   "sodium": 20,
+   "servingG": 30,
+   "servingLabel": "1 genggam",
+   "source": "REFERENSI",
+   "magnesium": 35
+  },
+  {
+   "id": "es_tape",
+   "name": "Es tape",
+   "aliases": [
+    "es tape ketan",
+    "es tapai"
+   ],
+   "category": "minuman",
+   "kcal": 110,
+   "protein": 1.0,
+   "carbs": 25,
+   "fat": 0.5,
+   "fiber": 0.5,
+   "sugar": 18,
+   "sodium": 10,
+   "servingG": 250,
+   "servingLabel": "1 gelas",
+   "source": "POPULER",
+   "magnesium": 8
+  },
+  {
+   "id": "yogurt_beku",
+   "name": "Yogurt beku (frozen yogurt)",
+   "aliases": [
+    "yogurt beku",
+    "frozen yogurt",
+    "froyo"
+   ],
+   "category": "susu_olahan",
+   "kcal": 160,
+   "protein": 4.0,
+   "carbs": 28,
+   "fat": 3.0,
+   "fiber": 0,
+   "sugar": 24,
+   "sodium": 70,
+   "servingG": 100,
+   "servingLabel": "1 cup",
+   "source": "REFERENSI",
+   "magnesium": 14
+  },
+  {
+   "id": "jeli_konjac",
+   "name": "Jeli konjac",
+   "aliases": [
+    "konjac jelly",
+    "jelly konjac",
+    "jeli konnyaku"
+   ],
+   "category": "camilan",
+   "kcal": 20,
+   "protein": 0,
+   "carbs": 5,
+   "fat": 0,
+   "fiber": 0.5,
+   "sugar": 2,
+   "sodium": 20,
+   "servingG": 150,
+   "servingLabel": "1 pouch",
+   "source": "KEMASAN",
+   "magnesium": 2
+  },
+  {
+   "id": "muesli",
+   "name": "Muesli",
+   "aliases": [
+    "musli",
+    "muesli buah"
+   ],
+   "category": "karbo",
+   "kcal": 370,
+   "protein": 10.0,
+   "carbs": 66,
+   "fat": 6.0,
+   "fiber": 7.0,
+   "sugar": 20,
+   "sodium": 25,
+   "servingG": 45,
+   "servingLabel": "1/2 cangkir",
+   "source": "REFERENSI",
+   "magnesium": 100
+  },
+  {
+   "id": "cornflakes_kering",
+   "name": "Cornflakes (kering)",
+   "aliases": [
+    "cornflakes",
+    "sereal jagung",
+    "kellogg cornflakes"
+   ],
+   "category": "karbo",
+   "kcal": 380,
+   "protein": 7.0,
+   "carbs": 84,
+   "fat": 0.9,
+   "fiber": 3.0,
+   "sugar": 9,
+   "sodium": 730,
+   "servingG": 30,
+   "servingLabel": "1 mangkuk (tanpa susu)",
+   "source": "KEMASAN",
+   "magnesium": 40
+  },
+  {
+   "id": "koko_krunch",
+   "name": "Koko Krunch",
+   "aliases": [
+    "koko krunch",
+    "coco crunch",
+    "sereal cokelat",
+    "sereal coklat"
+   ],
+   "category": "karbo",
+   "kcal": 385,
+   "protein": 8.0,
+   "carbs": 79,
+   "fat": 4.5,
+   "fiber": 6.0,
+   "sugar": 26,
+   "sodium": 270,
+   "servingG": 30,
+   "servingLabel": "1 mangkuk (tanpa susu)",
+   "source": "KEMASAN",
+   "magnesium": 70
+  },
+  {
+   "id": "bir",
+   "name": "Bir",
+   "aliases": [
+    "beer",
+    "bir bintang",
+    "bintang",
+    "lager"
+   ],
+   "category": "minuman",
+   "kcal": 43,
+   "protein": 0.5,
+   "carbs": 3.6,
+   "fat": 0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 4,
+   "servingG": 330,
+   "servingLabel": "1 kaleng (330 ml)",
+   "source": "REFERENSI",
+   "magnesium": 6
+  },
+  {
+   "id": "wine_merah",
+   "name": "Wine merah",
+   "aliases": [
+    "wine",
+    "red wine",
+    "anggur minuman merah"
+   ],
+   "category": "minuman",
+   "kcal": 85,
+   "protein": 0.1,
+   "carbs": 2.6,
+   "fat": 0,
+   "fiber": 0,
+   "sugar": 0.6,
+   "sodium": 4,
+   "servingG": 150,
+   "servingLabel": "1 gelas (150 ml)",
+   "source": "REFERENSI",
+   "magnesium": 12
+  },
+  {
+   "id": "wine_putih",
+   "name": "Wine putih",
+   "aliases": [
+    "white wine",
+    "anggur minuman putih"
+   ],
+   "category": "minuman",
+   "kcal": 82,
+   "protein": 0.1,
+   "carbs": 2.6,
+   "fat": 0,
+   "fiber": 0,
+   "sugar": 1,
+   "sodium": 5,
+   "servingG": 150,
+   "servingLabel": "1 gelas (150 ml)",
+   "source": "REFERENSI",
+   "magnesium": 10
+  },
+  {
+   "id": "soju",
+   "name": "Soju",
+   "aliases": [
+    "soju korea",
+    "soju original"
+   ],
+   "category": "minuman",
+   "kcal": 135,
+   "protein": 0,
+   "carbs": 1.5,
+   "fat": 0,
+   "fiber": 0,
+   "sugar": 1,
+   "sodium": 1,
+   "servingG": 50,
+   "servingLabel": "1 sloki (50 ml)",
+   "source": "REFERENSI",
+   "magnesium": 0
+  },
+  {
+   "id": "krimer_bubuk",
+   "name": "Krimer bubuk",
+   "aliases": [
+    "krimer",
+    "creamer",
+    "coffee creamer",
+    "krimer kopi",
+    "non dairy creamer"
+   ],
+   "category": "susu_olahan",
+   "kcal": 545,
+   "protein": 2.0,
+   "carbs": 57,
+   "fat": 35.0,
+   "fiber": 0,
+   "sugar": 30,
+   "sodium": 150,
+   "servingG": 5,
+   "servingLabel": "1 sdt",
+   "source": "KEMASAN",
+   "magnesium": 5
+  },
+  {
+   "id": "susu_hilo",
+   "name": "Susu Hilo (bubuk)",
+   "aliases": [
+    "hilo",
+    "susu hilo",
+    "hilo gold",
+    "hilo school"
+   ],
+   "category": "susu_olahan",
+   "kcal": 410,
+   "protein": 20.0,
+   "carbs": 65,
+   "fat": 7.0,
+   "fiber": 2.0,
+   "sugar": 30,
+   "sodium": 300,
+   "servingG": 35,
+   "servingLabel": "1 sachet",
+   "source": "KEMASAN",
+   "magnesium": 120
+  },
+  {
+   "id": "ensure_bubuk",
+   "name": "Ensure (bubuk)",
+   "aliases": [
+    "ensure",
+    "susu ensure"
+   ],
+   "category": "susu_olahan",
+   "kcal": 433,
+   "protein": 15.9,
+   "carbs": 59,
+   "fat": 14.0,
+   "fiber": 1.5,
+   "sugar": 17,
+   "sodium": 310,
+   "servingG": 53,
+   "servingLabel": "6 sdk takar",
+   "source": "KEMASAN",
+   "magnesium": 92
+  },
+  {
+   "id": "susu_diabetasol",
+   "name": "Susu Diabetasol (bubuk)",
+   "aliases": [
+    "diabetasol",
+    "susu diabetes"
+   ],
+   "category": "susu_olahan",
+   "kcal": 400,
+   "protein": 21.0,
+   "carbs": 60,
+   "fat": 9.0,
+   "fiber": 6.0,
+   "sugar": 10,
+   "sodium": 350,
+   "servingG": 30,
+   "servingLabel": "3 sdm",
+   "source": "KEMASAN",
+   "magnesium": 100
+  },
+  {
+   "id": "kolagen_bubuk",
+   "name": "Kolagen bubuk",
+   "aliases": [
+    "kolagen",
+    "collagen",
+    "collagen drink"
+   ],
+   "category": "susu_olahan",
+   "kcal": 360,
+   "protein": 90.0,
+   "carbs": 0,
+   "fat": 0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 200,
+   "servingG": 10,
+   "servingLabel": "1 sachet",
+   "source": "REFERENSI",
+   "magnesium": 5
+  },
+  {
+   "id": "smoothie_pisang",
+   "name": "Smoothie pisang",
+   "aliases": [
+    "banana smoothie",
+    "smoothie pisang susu"
+   ],
+   "category": "minuman",
+   "kcal": 90,
+   "protein": 2.5,
+   "carbs": 18,
+   "fat": 1.5,
+   "fiber": 1.2,
+   "sugar": 13,
+   "sodium": 30,
+   "servingG": 300,
+   "servingLabel": "1 gelas",
+   "source": "REFERENSI",
+   "magnesium": 25
+  },
+  {
+   "id": "jus_seledri",
+   "name": "Jus seledri",
+   "aliases": [
+    "jus celery",
+    "celery juice"
+   ],
+   "category": "minuman",
+   "kcal": 15,
+   "protein": 0.7,
+   "carbs": 3,
+   "fat": 0.2,
+   "fiber": 0.5,
+   "sugar": 1.4,
+   "sodium": 80,
+   "servingG": 250,
+   "servingLabel": "1 gelas",
+   "source": "REFERENSI",
+   "magnesium": 10
+  },
+  {
+   "id": "air_lemon_hangat",
+   "name": "Air lemon hangat",
+   "aliases": [
+    "air lemon",
+    "lemon hangat",
+    "lemon water",
+    "air perasan lemon"
+   ],
+   "category": "minuman",
+   "kcal": 7,
+   "protein": 0.1,
+   "carbs": 2,
+   "fat": 0,
+   "fiber": 0.1,
+   "sugar": 0.6,
+   "sodium": 2,
+   "servingG": 250,
+   "servingLabel": "1 gelas",
+   "source": "REFERENSI",
+   "magnesium": 2
+  },
+  {
+   "id": "cuka",
+   "name": "Cuka",
+   "aliases": [
+    "cuka masak",
+    "cuka beras",
+    "cuka dapur",
+    "vinegar"
+   ],
+   "category": "sambal_saus",
+   "kcal": 18,
+   "protein": 0,
+   "carbs": 0.1,
+   "fat": 0,
+   "fiber": 0,
+   "sugar": 0,
+   "sodium": 2,
+   "servingG": 15,
+   "servingLabel": "1 sdm",
+   "source": "REFERENSI",
+   "magnesium": 1
+  },
+  {
+   "id": "cuka_apel",
+   "name": "Cuka apel",
+   "aliases": [
+    "apple cider vinegar",
+    "acv"
+   ],
+   "category": "sambal_saus",
+   "kcal": 21,
+   "protein": 0,
+   "carbs": 0.9,
+   "fat": 0,
+   "fiber": 0,
+   "sugar": 0.4,
+   "sodium": 5,
+   "servingG": 15,
+   "servingLabel": "1 sdm",
+   "source": "REFERENSI",
+   "magnesium": 5
+  },
+  {
+   "id": "jahe_segar",
+   "name": "Jahe (segar)",
+   "aliases": [
+    "jahe",
+    "jahe merah",
+    "jahe emprit"
+   ],
+   "category": "sambal_saus",
+   "kcal": 80,
+   "protein": 1.8,
+   "carbs": 18,
+   "fat": 0.8,
+   "fiber": 2.0,
+   "sugar": 1.7,
+   "sodium": 13,
+   "servingG": 10,
+   "servingLabel": "1 ruas",
+   "source": "REFERENSI",
+   "magnesium": 43
+  },
+  {
+   "id": "kunyit_segar",
+   "name": "Kunyit (segar)",
+   "aliases": [
+    "kunyit",
+    "kunyit parut"
+   ],
+   "category": "sambal_saus",
+   "kcal": 70,
+   "protein": 1.6,
+   "carbs": 14,
+   "fat": 0.9,
+   "fiber": 3.0,
+   "sugar": 1,
+   "sodium": 10,
+   "servingG": 10,
+   "servingLabel": "1 ruas",
+   "source": "REFERENSI",
+   "magnesium": 40
+  },
+  {
+   "id": "lengkuas_segar",
+   "name": "Lengkuas (segar)",
+   "aliases": [
+    "lengkuas",
+    "laos"
+   ],
+   "category": "sambal_saus",
+   "kcal": 71,
+   "protein": 1.2,
+   "carbs": 15,
+   "fat": 1.0,
+   "fiber": 2.0,
+   "sugar": 0,
+   "sodium": 10,
+   "servingG": 10,
+   "servingLabel": "1 ruas",
+   "source": "REFERENSI",
+   "magnesium": 30
+  },
+  {
+   "id": "serai_segar",
+   "name": "Serai (segar)",
+   "aliases": [
+    "serai",
+    "sereh",
+    "sere"
+   ],
+   "category": "sambal_saus",
+   "kcal": 99,
+   "protein": 1.8,
+   "carbs": 25,
+   "fat": 0.5,
+   "fiber": 1.0,
+   "sugar": 0,
+   "sodium": 6,
+   "servingG": 10,
+   "servingLabel": "1 batang",
+   "source": "REFERENSI",
+   "magnesium": 60
+  },
+  {
+   "id": "kemiri",
+   "name": "Kemiri",
+   "aliases": [
+    "kemiri sangrai",
+    "candlenut"
+   ],
+   "category": "sambal_saus",
+   "kcal": 636,
+   "protein": 19.0,
+   "carbs": 8,
+   "fat": 63.0,
+   "fiber": 4.0,
+   "sugar": 1,
+   "sodium": 2,
+   "servingG": 5,
+   "servingLabel": "2 butir",
+   "source": "TKPI",
+   "magnesium": 130
+  },
+  {
+   "id": "ketumbar",
+   "name": "Ketumbar",
+   "aliases": [
+    "ketumbar bubuk",
+    "biji ketumbar"
+   ],
+   "category": "sambal_saus",
+   "kcal": 298,
+   "protein": 12.4,
+   "carbs": 55,
+   "fat": 17.8,
+   "fiber": 42.0,
+   "sugar": 0,
+   "sodium": 35,
+   "servingG": 2,
+   "servingLabel": "1 sdt",
+   "source": "REFERENSI",
+   "magnesium": 330
+  },
+  {
+   "id": "merica",
+   "name": "Merica",
+   "aliases": [
+    "lada",
+    "lada bubuk",
+    "merica bubuk",
+    "lada hitam bubuk"
+   ],
+   "category": "sambal_saus",
+   "kcal": 251,
+   "protein": 10.4,
+   "carbs": 64,
+   "fat": 3.3,
+   "fiber": 25.0,
+   "sugar": 0.6,
+   "sodium": 20,
+   "servingG": 2,
+   "servingLabel": "1 sdt",
+   "source": "REFERENSI",
+   "magnesium": 171
+  },
+  {
+   "id": "mcd_spicy_chicken",
+   "name": "McD Ayam spicy",
+   "aliases": [
+    "mcd spicy chicken",
+    "ayam mcd spicy",
+    "mcspicy",
+    "mcd ayam pedas"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 270,
+   "protein": 17.0,
+   "carbs": 11,
+   "fat": 18.0,
+   "fiber": 0.5,
+   "sugar": 0.5,
+   "sodium": 600,
+   "servingG": 130,
+   "servingLabel": "1 potong",
+   "source": "KEMASAN",
+   "magnesium": 22
+  },
+  {
+   "id": "mcd_fish_fillet",
+   "name": "McD Fish fillet burger",
+   "aliases": [
+    "mcd fish fillet",
+    "filet o fish",
+    "fillet o fish"
+   ],
+   "category": "hidangan",
+   "kcal": 260,
+   "protein": 11.0,
+   "carbs": 30,
+   "fat": 11.0,
+   "fiber": 1.2,
+   "sugar": 4,
+   "sodium": 430,
+   "servingG": 140,
+   "servingLabel": "1 buah",
+   "source": "KEMASAN",
+   "magnesium": 20
+  },
+  {
+   "id": "kfc_original_sayap",
+   "name": "KFC Original sayap",
+   "aliases": [
+    "kfc sayap",
+    "sayap kfc"
+   ],
+   "category": "lauk_hewani",
+   "kcal": 290,
+   "protein": 20.0,
+   "carbs": 8,
+   "fat": 20.0,
+   "fiber": 0.3,
+   "sugar": 0,
+   "sodium": 700,
+   "servingG": 60,
+   "servingLabel": "1 potong",
+   "source": "KEMASAN",
+   "magnesium": 20
+  },
+  {
+   "id": "indomie_kari_ayam",
+   "name": "Indomie kari ayam (kering)",
+   "aliases": [
+    "indomie kari ayam",
+    "indomie kari",
+    "indomie curry"
+   ],
+   "category": "karbo",
+   "kcal": 450,
+   "protein": 8.8,
+   "carbs": 60,
+   "fat": 19.0,
+   "fiber": 2.0,
+   "sugar": 4,
+   "sodium": 1600,
+   "servingG": 75,
+   "servingLabel": "1 bungkus (75 g)",
+   "source": "KEMASAN",
+   "magnesium": 25
+  },
+  {
+   "id": "nextar",
+   "name": "Nextar",
+   "aliases": [
+    "nextar brownies",
+    "nextar nanas"
+   ],
+   "category": "camilan",
+   "kcal": 470,
+   "protein": 5.0,
+   "carbs": 68,
+   "fat": 20.0,
+   "fiber": 1.5,
+   "sugar": 30,
+   "sodium": 230,
+   "servingG": 42,
+   "servingLabel": "1 bungkus",
+   "source": "KEMASAN",
+   "magnesium": 25
+  },
+  {
+   "id": "piattos",
+   "name": "Piattos",
+   "aliases": [
+    "piatos",
+    "keripik kentang piattos"
+   ],
+   "category": "camilan",
+   "kcal": 520,
+   "protein": 6.0,
+   "carbs": 58,
+   "fat": 29.0,
+   "fiber": 3.0,
+   "sugar": 3,
+   "sodium": 600,
+   "servingG": 35,
+   "servingLabel": "1 bungkus kecil",
+   "source": "KEMASAN",
+   "magnesium": 30
+  },
+  {
+   "id": "ferrero_rocher",
+   "name": "Ferrero Rocher",
+   "aliases": [
+    "ferrero",
+    "ferero rocher"
+   ],
+   "category": "camilan",
+   "kcal": 603,
+   "protein": 8.2,
+   "carbs": 44,
+   "fat": 43.0,
+   "fiber": 4.0,
+   "sugar": 40,
+   "sodium": 25,
+   "servingG": 12.5,
+   "servingLabel": "1 butir",
+   "source": "KEMASAN",
+   "magnesium": 90
+  },
+  {
+   "id": "mentos",
+   "name": "Mentos",
+   "aliases": [
+    "permen mentos"
+   ],
+   "category": "camilan",
+   "kcal": 390,
+   "protein": 0,
+   "carbs": 91,
+   "fat": 3.0,
+   "fiber": 0,
+   "sugar": 70,
+   "sodium": 0,
+   "servingG": 3,
+   "servingLabel": "1 butir",
+   "source": "KEMASAN",
+   "magnesium": 0
   }
  ]
 }

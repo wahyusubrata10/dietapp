@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { evaluate, type Draft } from '../data/analyze'
 import { foodDb } from '../data/config'
+import { addUserFood } from '../data/userFoods'
 import { deleteMeal, deletePhoto, getMeal, saveMeal } from '../data/db'
 import { applyReference, fillMagnesium, fromReference, implausible, MAGNESIUM_DEFAULT_TARGET, rescale, SODIUM_LIMIT_MG, SUGAR_LIMIT_G } from '../domain/nutrition'
 import { MEAL_LABEL, MEAL_TYPES, macroSplit, mealTotal, nutrients, SOURCE_LABEL, type FoodItem, type FoodReference, type MealType } from '../domain/types'
@@ -237,6 +238,8 @@ function AddSheet(props: { onClose: () => void; onAdd: (i: FoodItem) => void }) 
   const [grams, setGrams] = useState('')
   const [manual, setManual] = useState(false)
   const [m, setM] = useState({ name: '', grams: '100', kcal: '', protein: '', carbs: '', fat: '' })
+  const [remember, setRemember] = useState(true)
+  const openManual = () => { setM((x) => ({ ...x, name: x.name || q.trim() })); setManual(true) }
 
   useEffect(() => {
     let alive = true
@@ -276,10 +279,15 @@ function AddSheet(props: { onClose: () => void; onAdd: (i: FoodItem) => void }) 
             <Field label="Karbo (g)"><input class="input" inputMode="decimal" value={m.carbs} onInput={(e) => setM({ ...m, carbs: e.currentTarget.value })} /></Field>
             <Field label="Lemak (g)"><input class="input" inputMode="decimal" value={m.fat} onInput={(e) => setM({ ...m, fat: e.currentTarget.value })} /></Field>
           </div>
-          <button class="btn block" disabled={!valid} onClick={() => props.onAdd(fillMagnesium({
-            name: m.name.trim(), grams: num(m.grams), source: 'MANUAL',
-            nutrients: nutrients({ calories: num(m.kcal), protein: num(m.protein), carbs: num(m.carbs), fat: num(m.fat) }),
-          }, null))}>Tambahkan</button>
+          <label class="row small" style={{ gap: 8 }}>
+            <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.currentTarget.checked)} style={{ width: 20, height: 20 }} />
+            Simpan ke “Makanan saya” agar bisa dicari lagi
+          </label>
+          <button class="btn block" disabled={!valid} onClick={async () => {
+            const n = nutrients({ calories: num(m.kcal), protein: num(m.protein), carbs: num(m.carbs), fat: num(m.fat) })
+            const saved = remember ? await addUserFood(m.name, n, num(m.grams)) : null
+            props.onAdd(fillMagnesium({ name: m.name.trim(), grams: num(m.grams), source: 'MANUAL', nutrients: n, foodRefId: saved?.id ?? null }, null))
+          }}>Tambahkan</button>
           <button class="link" onClick={() => setManual(false)}>← Cari di database</button>
         </div>
       </Sheet>
@@ -295,14 +303,14 @@ function AddSheet(props: { onClose: () => void; onAdd: (i: FoodItem) => void }) 
             <div key={r.id} class="meal-row" onClick={() => { setPicked(r); setGrams(String(r.defaultServingG)) }} role="button">
               <div class="grow">
                 <div class="ellipsis" style={{ fontWeight: 600 }}>{r.name}</div>
-                <div class="small">{int(r.per100g.calories)} kkal / 100 g</div>
+                <div class="small">{r.source === 'USER' ? '⭐ Makanan saya · ' : ''}{int(r.per100g.calories)} kkal / 100 g</div>
               </div>
               <span class="link">+</span>
             </div>
           ))}
-          {q.trim() && results.length === 0 && <div class="empty small">Tidak ditemukan. Coba kata lain atau isi manual.</div>}
+          {q.trim() && results.length === 0 && <div class="empty small">Belum ada di database. Isi manual sekali, lalu simpan ke “Makanan saya” agar lain kali tinggal dicari.</div>}
         </div>
-        <button class="btn ghost block" onClick={() => setManual(true)}>✏️ Isi manual</button>
+        <button class={`btn block ${q.trim() && results.length === 0 ? '' : 'ghost'}`} onClick={openManual}>✏️ Isi manual{q.trim() && results.length === 0 ? ` “${q.trim()}”` : ''}</button>
       </div>
     </Sheet>
   )

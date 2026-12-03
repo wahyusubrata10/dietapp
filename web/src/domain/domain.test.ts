@@ -43,6 +43,27 @@ describe('pencocokan database makanan', () => {
     expect(r.length).toBeGreaterThan(0)
     expect(r[0].name.toLowerCase().startsWith('soto')).toBe(true)
   })
+  it('hanya sama di kata umum bukan padanan', () => {
+    const ref = (id: string, name: string, aliases: string[] = []) =>
+      toReference({ id, name, aliases, category: 'hidangan', kcal: 100, protein: 0, carbs: 0, fat: 0, fiber: 0, servingG: 100, source: 'TES' } as FoodDbFile['foods'][number])
+    const small = new FoodMatcher([ref('es_campur', 'Es campur', ['sop buah']), ref('tempe_goreng', 'Tempe goreng')])
+    expect(small.match('Sop kikil')).toBeNull()
+    expect(small.match('Tahu goreng')).toBeNull()
+    expect(small.match('Tempe goreng crispy')?.reference.id).toBe('tempe_goreng')
+    expect(small.search('sop kikil').some((r) => r.id === 'es_campur')).toBe(true)
+  })
+  it('bahan dan menu tambahan v7 dikenali', () => {
+    expect(idOf('Sop kikil')).toBe('sop_kikil')
+    expect(idOf('Susu sapi')).toBe('susu_sapi_full_cream')
+    expect(idOf('Ikan nila')).toBe('ikan_nila_mentah')
+    expect(idOf('Dada ayam')).toBe('dada_ayam_rebus')
+    expect(idOf('Makaroni')).toBe('makaroni_matang')
+    expect(idOf('Kedelai')).toBe('kedelai_kering')
+    expect(idOf('Sambal goreng krecek')).toBe('sambal_goreng_krecek')
+  })
+  it('pencarian nama panjang tetap menampilkan makanan dasarnya', () => {
+    expect(matcher.search('seblak warung bu ani').some((r) => r.id.startsWith('seblak'))).toBe(true)
+  })
   it('levenshtein', () => {
     expect(levenshtein('tempe', 'tempeh')).toBe(1)
     expect(levenshtein('abc', '')).toBe(3)

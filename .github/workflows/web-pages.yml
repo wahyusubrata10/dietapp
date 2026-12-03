@@ -41,6 +41,8 @@ jobs:
         run: npm test
 
       - name: Build
+        env:
+          WEB_VERSION: ${{ github.run_number }}
         run: npm run build
 
       # Hanya main yang dipublikasikan; cabang lain cukup lolos tes + build.

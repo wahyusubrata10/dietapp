@@ -4,6 +4,7 @@ import { parseMealType, type FoodItem, type Grade, type Meal, type NutritionSour
 import { foodDb } from './config'
 import { allExercises, allMeals, allWeights, clearRecords, getPhoto, putPhoto, saveExercise, saveMeal, logWeight } from './db'
 import { getProfile, saveProfile } from './profile'
+import { allUserFoods, mergeUserFoods, type UserFood } from './userFoods'
 
 /**
  * Format cadangan sama persis dengan aplikasi Android (ZIP: backup.json + photos/), sehingga data
@@ -25,6 +26,7 @@ interface BackupFile {
   meals?: BackupMeal[]
   weights?: { epochDay: number; weightKg: number; note?: string | null }[]
   exercises?: { epochDay: number; performedAt: number; activityId?: string | null; name: string; durationMin: number; calories: number; source?: string; note?: string | null }[]
+  userFoods?: UserFood[]
 }
 
 export interface ImportResult { meals: number; weights: number; photos: number; exercises: number }
@@ -107,6 +109,7 @@ export async function importBackup(file: Blob, replaceAll: boolean): Promise<Imp
       durationMin: e.durationMin, calories: e.calories, source: e.source ?? 'MANUAL', note: e.note ?? null,
     })
   }
+  await mergeUserFoods(data.userFoods ?? [])
   if (data.profile && (replaceAll || !(await getProfile()))) await saveProfile(data.profile)
   return { meals: mealCount, weights: data.weights?.length ?? 0, photos: photoCount, exercises: data.exercises?.length ?? 0 }
 }
@@ -137,7 +140,7 @@ export async function exportBackup(): Promise<Blob> {
       })),
     })
   }
-  const backup: BackupFile & { userFoods: never[]; barcodeProducts: never[] } = {
+  const backup: BackupFile & { barcodeProducts: never[] } = {
     format: 3, app: 'Haw Diet Pro', appVersionCode: 0, exportedAt: Date.now(),
     profile: (await getProfile()) ?? null,
     meals: out,
@@ -146,7 +149,7 @@ export async function exportBackup(): Promise<Blob> {
       epochDay: e.epochDay, performedAt: e.performedAt, activityId: e.activityId ?? null, name: e.name,
       durationMin: e.durationMin, calories: e.calories, source: e.source, note: e.note ?? null,
     })),
-    userFoods: [],
+    userFoods: await allUserFoods(),
     barcodeProducts: [],
   }
   files['backup.json'] = strToU8(JSON.stringify(backup))

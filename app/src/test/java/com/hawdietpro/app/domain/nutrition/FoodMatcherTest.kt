@@ -1,7 +1,10 @@
 package com.hawdietpro.app.domain.nutrition
 
 import com.hawdietpro.app.domain.TestFixtures
+import com.hawdietpro.app.domain.model.FoodReference
+import com.hawdietpro.app.domain.model.Nutrients
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -86,6 +89,32 @@ class FoodMatcherTest {
     }
 
     @Test
+    fun `hanya sama di kata umum bukan padanan`() {
+        fun ref(id: String, name: String, vararg aliases: String) = FoodReference(
+            id = id, name = name, aliases = aliases.toList(), category = "hidangan",
+            per100g = Nutrients(calories = 100.0), defaultServingG = 100.0, servingLabel = null, source = "TES",
+        )
+        val small = FoodMatcher(listOf(ref("es_campur", "Es campur", "sop buah"), ref("tempe_goreng", "Tempe goreng")))
+        // "sop kikil" hanya sama di "sop" dengan "sop buah"; "tahu goreng" hanya sama di "goreng".
+        assertNull(small.match("Sop kikil"))
+        assertNull(small.match("Tahu goreng"))
+        assertEquals("tempe_goreng", small.match("Tempe goreng crispy")?.reference?.id)
+        // Pencarian manual tetap longgar agar pilihan terdekat tetap muncul.
+        assertTrue(small.search("sop kikil").any { it.id == "es_campur" })
+    }
+
+    @Test
+    fun `bahan dan menu tambahan v7 dikenali`() {
+        assertEquals("sop_kikil", idOf("Sop kikil"))
+        assertEquals("susu_sapi_full_cream", idOf("Susu sapi"))
+        assertEquals("ikan_nila_mentah", idOf("Ikan nila"))
+        assertEquals("dada_ayam_rebus", idOf("Dada ayam"))
+        assertEquals("makaroni_matang", idOf("Makaroni"))
+        assertEquals("kedelai_kering", idOf("Kedelai"))
+        assertEquals("sambal_goreng_krecek", idOf("Sambal goreng krecek"))
+    }
+
+    @Test
     fun `toleransi salah ketik`() {
         assertEquals("tempe_goreng", idOf("tempe gorng"))
     }
@@ -95,6 +124,11 @@ class FoodMatcherTest {
         val results = matcher.search("soto")
         assertTrue(results.isNotEmpty())
         assertTrue(results.first().name.lowercase().startsWith("soto"))
+    }
+
+    @Test
+    fun `pencarian nama panjang tetap menampilkan makanan dasarnya`() {
+        assertTrue(matcher.search("seblak warung bu ani").any { it.id.startsWith("seblak") })
     }
 
     @Test

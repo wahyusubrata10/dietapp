@@ -49,7 +49,7 @@ class FoodMatcher(references: List<FoodReference>) {
 
         var best: Match? = null
         for (key in keys) {
-            val score = similarity(normalized, queryTokens, key)
+            val score = similarity(normalized, queryTokens, key, strict = true)
             if (score >= minScore && (best == null || score > best.score ||
                     (score == best.score && key.text.length < best.reference.name.length))
             ) {
@@ -70,7 +70,10 @@ class FoodMatcher(references: List<FoodReference>) {
                 key.text == q -> 1.0
                 key.text.startsWith(q) -> 0.9
                 key.text.contains(q) -> 0.8
-                else -> similarity(q, qTokens, key) * 0.75
+                // Semua kata makanan ini ada di ketikan ("seblak warung bu ani" → Seblak).
+                key.tokens.isNotEmpty() && qTokens.containsAll(key.tokens) ->
+                    max(0.6, similarity(q, qTokens, key, strict = false) * 0.75)
+                else -> similarity(q, qTokens, key, strict = false) * 0.75
             }
             if (s >= 0.4) {
                 val prev = scored[key.ref.id]
@@ -82,10 +85,14 @@ class FoodMatcher(references: List<FoodReference>) {
             .map { it.first }
     }
 
-    private fun similarity(normalized: String, queryTokens: Set<String>, key: Key): Double {
+    /** strict (pencocokan hasil AI): tolak padanan yang hanya sama di kata umum. Pencarian manual tetap longgar. */
+    private fun similarity(normalized: String, queryTokens: Set<String>, key: Key, strict: Boolean): Double {
         if (key.tokens.isEmpty()) return 0.0
         val common = queryTokens.count { it in key.tokens }
-        val dice = 2.0 * common / (queryTokens.size + key.tokens.size)
+        // Hanya sama di kata umum ("sop", "goreng"), padahal kata khas query tidak ada → bukan makanan yang sama.
+        val onlyGenericShared = common > 0 && queryTokens.none { it in key.tokens && it !in GENERIC }
+        val missingSpecific = queryTokens.any { it !in GENERIC && it !in key.tokens }
+        val dice = if (strict && onlyGenericShared && missingSpecific) 0.0 else 2.0 * common / (queryTokens.size + key.tokens.size)
         val longest = max(normalized.length, key.text.length)
         // Selisih panjang > 12% tidak mungkin mencapai ambang 0,88 → lewati Levenshtein (hemat waktu di DB besar).
         val typo = if (min(normalized.length, key.text.length) >= 5 && abs(normalized.length - key.text.length) <= longest * 0.12) {
@@ -101,6 +108,17 @@ class FoodMatcher(references: List<FoodReference>) {
         private val STOPWORDS = setOf(
             "dan", "dengan", "pakai", "porsi", "potong", "sepotong", "buah", "biji", "irisan",
             "sedikit", "setengah", "satu", "dua", "isi", "ala", "khas", "yang", "berisi", "bumbu", "masak",
+        )
+
+        /**
+         * Kata kepala hidangan / cara masak. Bila satu-satunya kata yang sama hanya kata-kata ini,
+         * nama dianggap berbeda ("sop kikil" ≠ "sop buah", "tahu goreng" ≠ "tempe goreng").
+         */
+        private val GENERIC = setOf(
+            "nasi", "sup", "roti", "susu", "kue", "sayur", "es", "jus", "mie", "bubur", "kopi", "teh",
+            "sambal", "saus", "minuman", "sate", "ikan", "goreng", "bakar", "rebus", "kukus", "panggang", "kering", "manis",
+            "asam", "pedas", "kuah", "santan", "oseng", "balado", "krim", "segar", "matang", "mentah", "tepung", "crispy",
+            "original", "campur", "spesial",
         )
 
         /** Ejaan lain yang umum dipakai → satu bentuk baku, agar "ayam suir" = "ayam suwir". */
